@@ -114,3 +114,5 @@ def test_cli_entrena_y_guarda(tmp_path: Path):
     assert (output / "model.joblib").exists()
     assert (output / "preprocessor.joblib").exists()
     assert (output / "metrics.json").exists()
+    comparison = json.loads((output / "comparison.json").read_text())
+    assert set(comparison) == {"Dummy (siempre no)", "Regresión logística"}

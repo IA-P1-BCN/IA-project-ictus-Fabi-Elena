@@ -87,27 +87,30 @@ y se actualiza con cada tarea.
 
 ## Métricas
 
-La evaluación se hará sobre una única partición de test, elegida con validación:
+Resultados en **validación** (umbral 0,5). El test queda reservado y se evaluará una
+sola vez al final:
 
 | Modelo | Recall (positiva) | Precisión | F1 | AUC-ROC |
 | --- | ---: | ---: | ---: | ---: |
+| Dummy (siempre no) | 0,000 | 0,000 | 0,000 | 0,500 |
 | Baseline (regresión logística) | 0,000 | 0,000 | 0,000 | 0,841 |
 | Red densa Keras | — | — | — | — |
 
-**Lectura del baseline:** en validación, con umbral 0,5, la regresión logística
-predice todo negativo: recall 0,000 y accuracy 0,951. Es exactamente la trampa del
+**Lectura del baseline:** la regresión logística predice todo negativo con umbral 0,5:
+recall 0,000 y accuracy 0,951, igual que el dummy. Es exactamente la trampa del
 desbalance que advierte el enunciado. El AUC-ROC de 0,841 indica que las
 probabilidades ordenan razonablemente bien, pero el umbral de 0,5 no es útil para la
-clase positiva; el tratamiento se aborda en la tarea #11.
+clase positiva; el tratamiento se aborda en la tarea #11. El protocolo completo está
+en [docs/BASELINE.md](docs/BASELINE.md).
 
-Reproducir el baseline:
+Reproducir el baseline y su comparación:
 
 ```bash
 python -m src.train
 ```
 
-Guarda modelo, preprocesado y métricas en `modelos/baseline/` (ignorado por Git).
-El test queda reservado y no se evalúa en esta tarea.
+Guarda modelo, preprocesado, `metrics.json` y `comparison.json` en `modelos/baseline/`
+(ignorado por Git).
 
 También se incluirán la matriz de confusión, las curvas de pérdida y las variables
 con más peso.
@@ -122,6 +125,7 @@ con más peso.
 
 ## Estado actual
 
-Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común
-y baseline de regresión logística completados. El siguiente paso es cerrar el EDA
-(#3–#5) y tratar el desbalance (#11) antes de la red Keras.
+Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común,
+baseline de regresión logística y comparación inicial con el dummy completados. El
+siguiente paso es cerrar el EDA (#3–#5) y tratar el desbalance (#11) antes de la red
+Keras.

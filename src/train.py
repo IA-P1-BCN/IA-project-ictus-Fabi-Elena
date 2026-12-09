@@ -10,16 +10,9 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score,
-    confusion_matrix,
-    f1_score,
-    precision_score,
-    recall_score,
-    roc_auc_score,
-)
 from sklearn.model_selection import train_test_split
 
+from src.evaluation import evaluate_dummy, evaluate_predictions, metrics_table
 from src.preprocesado import (
     PreprocessingError,
     TARGET,
@@ -86,20 +79,7 @@ def evaluate_model(model, preprocessor, frame: pd.DataFrame, threshold: float = 
 
     transformed = preprocessor.transform(features)
     probabilities = model.predict_proba(transformed)[:, 1]
-    predictions = (probabilities >= threshold).astype(int)
-
-    has_two_classes = target.nunique() == 2
-    return {
-        "n": int(len(target)),
-        "positivos": int(target.sum()),
-        "umbral": float(threshold),
-        "accuracy": float(accuracy_score(target, predictions)),
-        "recall": float(recall_score(target, predictions, pos_label=1, zero_division=0)),
-        "precision": float(precision_score(target, predictions, pos_label=1, zero_division=0)),
-        "f1": float(f1_score(target, predictions, pos_label=1, zero_division=0)),
-        "roc_auc": float(roc_auc_score(target, probabilities)) if has_two_classes else None,
-        "matriz_confusion": confusion_matrix(target, predictions, labels=[0, 1]).tolist(),
-    }
+    return evaluate_predictions(target, probabilities, threshold)
 
 
 def train_baseline(train_frame: pd.DataFrame, validation_frame: pd.DataFrame):
@@ -114,6 +94,14 @@ def train_baseline(train_frame: pd.DataFrame, validation_frame: pd.DataFrame):
     model.fit(transformed, target)
     metrics = evaluate_model(model, preprocessor, validation_frame)
     return model, preprocessor, metrics
+
+
+def train_comparison(train_frame: pd.DataFrame, validation_frame: pd.DataFrame):
+    """Compara el baseline con el modelo trivial que predice siempre la mayoría."""
+    model, preprocessor, metrics = train_baseline(train_frame, validation_frame)
+    dummy_metrics = evaluate_dummy(train_frame, validation_frame)
+    results = {"Dummy (siempre no)": dummy_metrics, "Regresión logística": metrics}
+    return model, preprocessor, results, metrics_table(results)
 
 
 def save_artifacts(
@@ -153,7 +141,8 @@ def main(argv=None) -> int:
         train_frame, validation_frame, test_frame = make_splits(
             frame, val_size=args.val_size, test_size=args.test_size
         )
-        model, preprocessor, metrics = train_baseline(train_frame, validation_frame)
+        model, preprocessor, results, table = train_comparison(train_frame, validation_frame)
+        metrics = results["Regresión logística"]
         extra = {
             "modelo": "RegresionLogistica",
             "random_state": RANDOM_STATE,
@@ -163,19 +152,18 @@ def main(argv=None) -> int:
             "filas_validacion": len(validation_frame),
             "filas_test": len(test_frame),
         }
-        payload = save_artifacts(model, preprocessor, metrics, args.output, extra)
+        save_artifacts(model, preprocessor, metrics, args.output, extra)
+        (args.output / "comparison.json").write_text(
+            json.dumps(results, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     except (TrainingError, PreprocessingError, OSError, ValueError) as exc:
         print(f"Error: {exc}")
         return 1
 
-    print("Baseline de regresión logística")
-    print(f"  validación: {payload['n']} filas, {payload['positivos']} positivos")
-    print(f"  recall:    {payload['recall']:.4f}")
-    print(f"  precisión: {payload['precision']:.4f}")
-    print(f"  F1:        {payload['f1']:.4f}")
-    print(f"  AUC-ROC:   {payload['roc_auc'] if payload['roc_auc'] is not None else '—'}")
-    print(f"  matriz de confusión: {payload['matriz_confusion']}")
-    print(f"  guardado en {args.output}")
+    print("Comparación inicial en validación")
+    print(table.to_string(index=False))
+    print(f"\n  guardado en {args.output}")
     print(f"  test reservado: {len(test_frame)} filas (no evaluado todavía)")
     return 0
 
