@@ -82,8 +82,8 @@ El detalle de tareas, criterios de aceptación y reparto está en
 | FastAPI y tests | Carga del modelo, Streamlit y demo |
 | Informe, cierre y extras de Docker/CV | Extras de Optuna, base de datos y despliegue |
 
-El tablero Kanban vive en el GitHub Project del repositorio y se actualiza con cada
-tarea.
+El tablero Kanban está en el [GitHub Project #84](https://github.com/orgs/IA-P1-BCN/projects/84)
+y se actualiza con cada tarea.
 
 ## Métricas
 
