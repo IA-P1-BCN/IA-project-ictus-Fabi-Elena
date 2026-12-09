@@ -1,0 +1,36 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Datos (se descargan; no se versiona el CSV)
+data/*
+!data/.gitkeep
+
+# Modelos y artefactos
+modelos/*
+!modelos/.gitkeep
+mlruns/
+mlartifacts/
+*.keras
+*.h5
+*.joblib
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# macOS
+.DS_Store
