@@ -91,8 +91,23 @@ La evaluación se hará sobre una única partición de test, elegida con validac
 
 | Modelo | Recall (positiva) | Precisión | F1 | AUC-ROC |
 | --- | ---: | ---: | ---: | ---: |
-| Baseline (regresión logística) | — | — | — | — |
+| Baseline (regresión logística) | 0,000 | 0,000 | 0,000 | 0,841 |
 | Red densa Keras | — | — | — | — |
+
+**Lectura del baseline:** en validación, con umbral 0,5, la regresión logística
+predice todo negativo: recall 0,000 y accuracy 0,951. Es exactamente la trampa del
+desbalance que advierte el enunciado. El AUC-ROC de 0,841 indica que las
+probabilidades ordenan razonablemente bien, pero el umbral de 0,5 no es útil para la
+clase positiva; el tratamiento se aborda en la tarea #11.
+
+Reproducir el baseline:
+
+```bash
+python -m src.train
+```
+
+Guarda modelo, preprocesado y métricas en `modelos/baseline/` (ignorado por Git).
+El test queda reservado y no se evalúa en esta tarea.
 
 También se incluirán la matriz de confusión, las curvas de pérdida y las variables
 con más peso.
@@ -107,5 +122,6 @@ con más peso.
 
 ## Estado actual
 
-Estructura inicial, README, roadmap, descarga del dataset y tablero Kanban creados.
-El siguiente paso es el EDA y el baseline del Hito 1.
+Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común
+y baseline de regresión logística completados. El siguiente paso es cerrar el EDA
+(#3–#5) y tratar el desbalance (#11) antes de la red Keras.
