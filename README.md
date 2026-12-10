@@ -87,33 +87,34 @@ y se actualiza con cada tarea.
 
 ## Métricas
 
-Resultados en **validación** (umbral 0,5). El test queda reservado y se evaluará una
-sola vez al final:
+Resultados en **validación**. El test queda reservado y se evaluará una sola vez al
+final:
 
-| Modelo | Recall (positiva) | Precisión | F1 | AUC-ROC |
-| --- | ---: | ---: | ---: | ---: |
-| Dummy (siempre no) | 0,000 | 0,000 | 0,000 | 0,500 |
-| Baseline (regresión logística) | 0,000 | 0,000 | 0,000 | 0,841 |
-| Red densa Keras | — | — | — | — |
+| Modelo | Recall (positiva) | Precisión | F1 | AUC-ROC | Umbral |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dummy (siempre no) | 0,000 | 0,000 | 0,000 | 0,500 | 0,50 |
+| Baseline sin tratar | 0,000 | 0,000 | 0,000 | 0,841 | 0,50 |
+| Regresión logística balanceada | **0,820** | 0,151 | 0,255 | 0,837 | 0,52 |
+| Red densa Keras | — | — | — | — | — |
 
-**Lectura del baseline:** la regresión logística predice todo negativo con umbral 0,5:
-recall 0,000 y accuracy 0,951, igual que el dummy. Es exactamente la trampa del
-desbalance que advierte el enunciado. El AUC-ROC de 0,841 indica que las
-probabilidades ordenan razonablemente bien, pero el umbral de 0,5 no es útil para la
-clase positiva; el tratamiento se aborda en la tarea #11. El protocolo completo está
-en [docs/BASELINE.md](docs/BASELINE.md).
+**Lectura:** el baseline sin tratar predice todo negativo (accuracy 0,951, recall
+0,000): es la trampa del desbalance. Al aplicar `class_weight="balanced"` y elegir el
+umbral **0,52** (el mayor que alcanza recall ≥ 0,80 en validación, maximizando
+precisión), el recall sube a **0,820** (41 de 50 positivos) con precisión 0,151. La
+precisión sigue siendo baja: el modelo genera falsos positivos, pero prioriza no dejar
+pasar ictus. Detalle en [docs/BASELINE.md](docs/BASELINE.md) y
+[docs/DESBALANCE.md](docs/DESBALANCE.md).
 
-Reproducir el baseline y su comparación:
+Reproducir baseline y tratamiento:
 
 ```bash
-python -m src.train
+python -m src.train       # baseline + dummy
+python -m src.desbalance  # class_weight + umbral
 ```
 
-Guarda modelo, preprocesado, `metrics.json` y `comparison.json` en `modelos/baseline/`
-(ignorado por Git).
-
-También se incluirán la matriz de confusión, las curvas de pérdida y las variables
-con más peso.
+Los artefactos quedan en `modelos/baseline/` y `modelos/desbalance/` (ignorados por
+Git). Todavía se incluirán la matriz de confusión, las curvas de pérdida y las
+variables con más peso.
 
 ## Límites
 
@@ -126,6 +127,6 @@ con más peso.
 ## Estado actual
 
 Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común,
-baseline de regresión logística y comparación inicial con el dummy completados. El
-siguiente paso es cerrar el EDA (#3–#5) y tratar el desbalance (#11) antes de la red
-Keras.
+baseline de regresión logística, comparación con el dummy y tratamiento del desbalance
+(`class_weight="balanced"` + umbral 0,52) completados. El siguiente paso es cerrar el
+EDA (#3–#5) y construir la red Keras (#9–#10) para compararla.
