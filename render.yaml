@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ictus-fabi-elena
+    runtime: python
+    plan: free
+    region: frankfurt
+    repo: https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena
+    branch: dev
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements-api.txt && python scripts/install_bundle.py
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.14
+      - key: MODEL_DIR
+        value: modelos/selected
+      - key: MODEL_BUNDLE_URL
+        sync: false
+      - key: MODEL_BUNDLE_SHA256
+        sync: false
+      - key: PREDICTIONS_DB
+        value: ""

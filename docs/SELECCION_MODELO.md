@@ -42,7 +42,7 @@ Formato de entrada:
 python -m src.selection --results resultados_validacion.json
 ```
 
-## Aplicación actual
+## Aplicación inicial (#11)
 
 Sobre los resultados de validación de #11:
 
@@ -55,9 +55,14 @@ Sobre los resultados de validación de #11:
 
 El candidato actual es **regresión logística balanceada con umbral 0,52**.
 
-## MLflow y Keras
+## Aplicación a MLflow y Keras
 
-Cuando estén registrados los experimentos de MLflow (#13–#14) y los resultados de la
-red Keras (#9–#12), se exportarán sus métricas de validación al mismo formato y se
-aplicará esta regla. El test del modelo elegido se evaluará después, una sola vez, y
-se documentará en el informe final.
+`python -m src.experiments` aplica esta misma regla a siete runs: dos regresiones
+logísticas y cinco configuraciones Keras. En el lote documentado en
+[EXPERIMENTOS.md](EXPERIMENTOS.md), el candidato sigue siendo `logistic_balanced`
+(recall 0,820, precisión 0,151 y umbral 0,52). La mejor red es
+`keras_64_32_dropout` (recall 0,820, precisión 0,150 y umbral 0,57).
+
+El paquete candidato se copia a `modelos/selected/` para API y demo. La comparación
+está disponible para la revisión de Elena (#12). El test continúa sin evaluar: se
+usará una sola vez después de confirmar la selección, en el informe final (#20).
