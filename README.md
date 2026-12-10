@@ -66,7 +66,7 @@ cp .env.example .env
 | --- | --- | --- |
 | 1 | Repositorio, Kanban, EDA corto y baseline con scikit-learn | En curso |
 | 2 | Red neuronal densa con Keras y comparación con el baseline | Pendiente |
-| 3 | MLflow con al menos cinco experimentos registrados | Pendiente |
+| 3 | MLflow con al menos cinco experimentos registrados | En curso |
 | 4 | API FastAPI operativa en local | Pendiente |
 | 5 | README e informe completos y demo ensayada | Pendiente |
 
@@ -116,6 +116,21 @@ Los artefactos quedan en `modelos/baseline/` y `modelos/desbalance/` (ignorados 
 Git). Todavía se incluirán la matriz de confusión, las curvas de pérdida y las
 variables con más peso.
 
+## Regla de elección del modelo final
+
+Se elige **solo con métricas de validación**; el test se evalúa una vez al final:
+
+1. Se descartan los modelos con **recall < 0,80**.
+2. Si ninguno lo alcanza, se elige el de **mayor recall**.
+3. Entre los candidatos, se elige el de **mayor precisión**.
+4. Desempate: **F1** y después **AUC-ROC**.
+
+La regla está implementada en `src/selection.py` y documentada en
+[docs/SELECCION_MODELO.md](docs/SELECCION_MODELO.md). Aplicada a los resultados
+actuales, el candidato es la regresión logística balanceada con umbral 0,52. Cuando
+estén los experimentos de MLflow (#13–#14) y la red Keras (#9–#12), se aplicará la
+misma regla sin tocar el test.
+
 ## Límites
 
 - Los datos son históricos y no representan riesgo futuro.
@@ -127,6 +142,7 @@ variables con más peso.
 ## Estado actual
 
 Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común,
-baseline de regresión logística, comparación con el dummy y tratamiento del desbalance
-(`class_weight="balanced"` + umbral 0,52) completados. El siguiente paso es cerrar el
-EDA (#3–#5) y construir la red Keras (#9–#10) para compararla.
+baseline de regresión logística, comparación con el dummy, tratamiento del desbalance
+(`class_weight="balanced"` + umbral 0,52) y regla de elección del modelo final
+completados. El siguiente paso es cerrar el EDA (#3–#5), construir la red Keras
+(#9–#10) y registrar los experimentos de MLflow (#13–#14) para aplicar la regla.
