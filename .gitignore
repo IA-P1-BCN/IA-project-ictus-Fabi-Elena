@@ -16,6 +16,9 @@ modelos/*
 !modelos/.gitkeep
 mlruns/
 mlartifacts/
+mlflow.db*
+.cache/
+dist/
 *.keras
 *.h5
 *.joblib
