@@ -67,3 +67,22 @@ Project y una persona responsable.
 - Conventional commits en español.
 - El test se mira una sola vez, después de elegir modelo y umbral con validación.
 - Las métricas se calculan siempre con las mismas definiciones y se registran en MLflow.
+
+## Entrega de Fabiana · 10/12/2026
+
+- Datos y EDA (#3–#5): descarga validada, diccionario, nulos, gráficos e informe reproducible.
+- Keras (#9): cinco configuraciones con Dropout, semillas y EarlyStopping.
+- MLflow y búsqueda (#13, #14, #23): siete runs completos, parámetros, métricas,
+  artefactos pyfunc y comparación en `docs/EXPERIMENTOS.md`.
+- Servicio y demo (#17, #18, #26): carga de paquete, contrato Pydantic, API,
+  Streamlit y persistencia SQLite con pruebas de integración.
+- Documentación (#21): instalación, reproducción, límites y guion de demo.
+- #10 queda en curso: curvas y control train–validación terminados; falta medir e
+  interpretar train–test después de la selección final y junto al informe #20.
+- #27 queda en curso: Blueprint y transferencia del paquete preparados; falta
+  conectar Render, desplegar y verificar una URL pública.
+
+La tabla de comparación (#12), el adaptador de endpoints (#16) y los tests de API
+(#19) están disponibles para revisión de Elena. Sus responsabilidades, la evaluación
+final, los extras de CV/Docker y el cierre `dev` → `main` mantienen su seguimiento
+independiente en el tablero.

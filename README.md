@@ -1,148 +1,173 @@
 # Ictus · Clasificación con redes neuronales y MLOps
 
-Proyecto de **Elena Almansa** y **Fabiana Leonardo** (Factoría F5, M2).
+Proyecto de **Elena Almansa y Fabiana Leonardo** (Factoría F5, M2).
 
-## Contexto
+Prototipo educativo que clasifica registros históricos según el target `stroke`.
+El dataset no contiene seguimiento prospectivo: la salida **no es diagnóstico,
+riesgo futuro ni una probabilidad clínica calibrada**. La demo usa perfiles ficticios.
 
-El hospital F5 quiere un prototipo que reciba los datos clínicos de un paciente antes
-de la consulta y lo clasifique según si ha sufrido un ictus. El dataset indica si cada
-paciente tuvo un ictus, no lo que le ocurrió después: es un ejercicio de
-**clasificación**, no una predicción causal ni de riesgo futuro. Demostrar riesgo
-futuro necesitaría otros datos y otra validación.
+El [tablero de trabajo](https://github.com/orgs/IA-P1-BCN/projects/84) contiene tareas,
+responsables y criterios de aceptación. Desarrollo en `dev`; entrega final a `main`
+después de la evaluación y revisión conjunta.
 
-**Aviso por desbalance:** solo alrededor del **5 %** de los pacientes del dataset ha
-tenido un ictus. Un modelo que diga siempre «no» acierta el 95 % y no sirve. La métrica
-principal es el **recall de la clase positiva** (de los que sí tuvieron un ictus,
-cuántos detectamos) sin que la precisión se hunda. También se informa F1 y AUC-ROC.
+## Instalación
 
-## Dataset
-
-[Stroke Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)
-(`fedesoriano/stroke-prediction-dataset`): 5.110 pacientes y 12 columnas.
-
-- La descripción de cada columna está en Kaggle.
-- `scripts/download_data.py` descarga el CSV en `data/stroke.csv`.
-- El CSV **no se versiona** en Git.
+Entorno verificado: Python **3.12**, TensorFlow 2.22, Keras 3 y MLflow 3. Las versiones
+del experimento están en [docs/experiments.json](docs/experiments.json).
 
 ```bash
-python scripts/download_data.py
-```
-
-## Estructura del repositorio
-
-```text
-proyecto-ictus/
-├── data/                  # CSV descargado (no se versiona)
-├── notebooks/             # EDA y experimentos
-├── src/
-│   ├── preprocesado.py    # DataFrame → X listo para el modelo
-│   └── train.py           # entrena, evalúa, guarda y registra en MLflow
-├── api/                   # FastAPI: /health y /predict
-├── modelos/               # modelo, preprocesado y configuración guardados
-├── tests/                 # pytest
-├── docs/                  # roadmap, informe y evidencias
-├── scripts/               # utilidades (descarga del dataset)
-├── requirements.txt
-├── .env.example
-└── .gitignore
-```
-
-## Entorno
-
-Requiere **Python 3.12 o posterior** (el entorno previsto es Python 3.14) y TensorFlow
-2.22 / Keras 3.
-
-```bash
-python3 -m venv .venv
+git clone https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena.git
+cd IA-project-ictus-Fabi-Elena
+git switch dev
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements.lock.txt
 cp .env.example .env
 ```
 
-## Hoja de ruta
+Si usas `uv`: `uv venv --python 3.12 .venv` y
+`uv pip install --python .venv/bin/python -r requirements.lock.txt`.
+`requirements.txt` describe dependencias directas; el lock fija su resolución.
 
-| Hito | Contenido | Estado |
-| --- | --- | --- |
-| 1 | Repositorio, Kanban, EDA corto y baseline con scikit-learn | En curso |
-| 2 | Red neuronal densa con Keras y comparación con el baseline | Pendiente |
-| 3 | MLflow con al menos cinco experimentos registrados | En curso |
-| 4 | API FastAPI operativa en local | Pendiente |
-| 5 | README e informe completos y demo ensayada | Pendiente |
+## Datos y EDA
 
-El detalle de tareas, criterios de aceptación y reparto está en
-[docs/ROADMAP.md](docs/ROADMAP.md).
-
-## Reparto
-
-| Elena | Fabiana |
-| --- | --- |
-| Estructura, preprocesado y baseline | Dataset, EDA y red Keras |
-| Desbalance, comparación y regla de elección | MLflow y registro de experimentos |
-| FastAPI y tests | Carga del modelo, Streamlit y demo |
-| Informe, cierre y extras de Docker/CV | Extras de Optuna, base de datos y despliegue |
-
-El tablero Kanban está en el [GitHub Project #84](https://github.com/orgs/IA-P1-BCN/projects/84)
-y se actualiza con cada tarea.
-
-## Métricas
-
-Resultados en **validación**. El test queda reservado y se evaluará una sola vez al
-final:
-
-| Modelo | Recall (positiva) | Precisión | F1 | AUC-ROC | Umbral |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Dummy (siempre no) | 0,000 | 0,000 | 0,000 | 0,500 | 0,50 |
-| Baseline sin tratar | 0,000 | 0,000 | 0,000 | 0,841 | 0,50 |
-| Regresión logística balanceada | **0,820** | 0,151 | 0,255 | 0,837 | 0,52 |
-| Red densa Keras | — | — | — | — | — |
-
-**Lectura:** el baseline sin tratar predice todo negativo (accuracy 0,951, recall
-0,000): es la trampa del desbalance. Al aplicar `class_weight="balanced"` y elegir el
-umbral **0,52** (el mayor que alcanza recall ≥ 0,80 en validación, maximizando
-precisión), el recall sube a **0,820** (41 de 50 positivos) con precisión 0,151. La
-precisión sigue siendo baja: el modelo genera falsos positivos, pero prioriza no dejar
-pasar ictus. Detalle en [docs/BASELINE.md](docs/BASELINE.md) y
-[docs/DESBALANCE.md](docs/DESBALANCE.md).
-
-Reproducir baseline y tratamiento:
+[Stroke Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset):
+5.110 filas, 12 columnas, 249 positivos (4,87 %) y 201 IMC ausentes.
+El script comprueba forma, columnas, IDs únicos y target binario antes de guardar.
 
 ```bash
-python -m src.train       # baseline + dummy
-python -m src.desbalance  # class_weight + umbral
+python scripts/download_data.py
+python -m src.eda
 ```
 
-Los artefactos quedan en `modelos/baseline/` y `modelos/desbalance/` (ignorados por
-Git). Todavía se incluirán la matriz de confusión, las curvas de pérdida y las
-variables con más peso.
+Si Kaggle no es accesible desde Python, descarga el ZIP original desde su web y usa
+`python scripts/download_data.py --archive /ruta/al/stroke.zip`.
+Diccionario, nulos, gráficos y decisiones: [docs/eda.md](docs/eda.md).
+Las relaciones se exploran solo en train. CSV, caché, modelos, base de datos de
+predicciones y runs de MLflow **no se suben a Git**; los informes contienen agregados.
 
-## Regla de elección del modelo final
+## Entrenamiento, búsqueda y MLflow
 
-Se elige **solo con métricas de validación**; el test se evalúa una vez al final:
+```bash
+python -m src.experiments
+mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+```
 
-1. Se descartan los modelos con **recall < 0,80**.
-2. Si ninguno lo alcanza, se elige el de **mayor recall**.
-3. Entre los candidatos, se elige el de **mayor precisión**.
-4. Desempate: **F1** y después **AUC-ROC**.
+El primer comando ejecuta **siete experimentos**: regresión logística sin tratar,
+regresión balanceada y cinco redes densas con distintas capas, Dropout y learning
+rate. Cada run guarda parámetros, recall, precisión, F1, AUC-ROC, accuracy, umbral,
+curvas y un modelo MLflow pyfunc con preprocesado incluido. La búsqueda propia cumple
+la opción de #23. La UI está en <http://127.0.0.1:5000>.
 
-La regla está implementada en `src/selection.py` y documentada en
-[docs/SELECCION_MODELO.md](docs/SELECCION_MODELO.md). Aplicada a los resultados
-actuales, el candidato es la regresión logística balanceada con umbral 0,52. Cuando
-estén los experimentos de MLflow (#13–#14) y la red Keras (#9–#12), se aplicará la
-misma regla sin tocar el test.
+- Split estratificado 60/20/20 y semilla 42: 3.066 train, 1.022 validación y 1.022 test.
+- Imputación, escalado, one-hot y pesos de clase se ajustan **solo con train**.
+- Redes: ReLU, Dropout, salida sigmoide, Adam, entropía cruzada binaria y EarlyStopping
+  con paciencia 10 y restauración de los mejores pesos.
+- Se eligen arquitectura y umbral con validación. El test no se usa en este comando.
+- `MLFLOW_TRACKING_URI` y `MLFLOW_EXPERIMENT_NAME` se leen de `.env`; el valor local
+  recomendado es `sqlite:///mlflow.db`. Si conservas un `.env` antiguo con `file:./mlruns`,
+  cambia esa variable al nuevo backend antes de ejecutar.
 
-## Límites
+Resultados reales y curvas: [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+Resumen con versiones, IDs de runs y métricas: [docs/experiments.json](docs/experiments.json).
+Modelo candidato para servir: `modelos/selected/` (`config.json`, modelo y preprocesado).
+Los artefactos locales se regeneran, no se descargan del repositorio.
 
-- Los datos son históricos y no representan riesgo futuro.
-- El desbalance exige tratar la clase positiva con `class_weight`, sobremuestreo o
-  ajuste de umbral; se justificará la opción elegida.
-- La diferencia entre train y test se informará; si supera 5 puntos se explicará como
-  señal de alarma, no se ajustará mirando el test.
+Para reproducir por separado el trabajo previo de Elena:
 
-## Estado actual
+```bash
+python -m src.train
+python -m src.desbalance
+```
 
-Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común,
-baseline de regresión logística, comparación con el dummy, tratamiento del desbalance
-(`class_weight="balanced"` + umbral 0,52) y regla de elección del modelo final
-completados. El siguiente paso es cerrar el EDA (#3–#5), construir la red Keras
-(#9–#10) y registrar los experimentos de MLflow (#13–#14) para aplicar la regla.
+### Regla de selección
+
+Se priorizan modelos con recall ≥ 0,80; entre ellos, mayor precisión, después F1 y
+AUC-ROC. Si ninguno llega a 0,80, se elige el de mayor recall. Implementación en
+`src/selection.py`, conservada y aplicada a los siete runs. Detalle:
+[docs/SELECCION_MODELO.md](docs/SELECCION_MODELO.md).
+
+El candidato tiene baja precisión y genera falsos positivos. La elección reutiliza
+validación y requiere evaluación independiente. La diferencia train–test de #10
+queda pendiente de la comparación revisada (#12) y de la evaluación única de #20.
+No se ajustará el modelo después de mirar el test.
+
+## API local
+
+Después de entrenar:
+
+```bash
+uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+- `GET /health`: 200 si el modelo está cargado; 503 si falta o falla su integridad.
+- `POST /predict`: clase, puntuación, umbral, nombre y versión del modelo.
+- Swagger: <http://127.0.0.1:8000/docs>.
+- Datos inválidos: 422. Se rechazan categorías desconocidas, valores no finitos,
+  rangos inválidos y campos extra. `bmi: null` usa la imputación de entrenamiento.
+
+Ejemplo **ficticio**:
+
+```bash
+curl -sS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"gender":"Female","age":65,"hypertension":1,"heart_disease":0,"ever_married":"Yes","work_type":"Private","Residence_type":"Urban","avg_glucose_level":140,"bmi":28,"smoking_status":"never smoked"}'
+```
+
+`MODEL_DIR=modelos/selected` apunta a un paquete generado por este proyecto. Los
+hashes detectan corrupción, pero no hacen confiable un archivo de terceros: carga
+únicamente artefactos propios, porque joblib utiliza pickle.
+
+## Demo y persistencia
+
+```bash
+streamlit run demo/app.py --server.address 127.0.0.1
+```
+
+Abre <http://127.0.0.1:8501>, introduce un perfil ficticio y pulsa **Clasificar perfil
+ficticio**. La demo usa el mismo servicio de inferencia que la API, admite IMC ausente
+y muestra clase, puntuación y umbral. El aviso distingue la puntuación del riesgo futuro.
+
+API y demo guardan las entradas ficticias y resultados en SQLite cuando
+`PREDICTIONS_DB=data/predictions.sqlite`. Se registran fecha UTC, entrada JSON, clase,
+puntuación, umbral y versión del modelo. Configura `PREDICTIONS_DB=` para desactivarlo.
+Si la escritura falla, se informa del error en lugar de confirmar una predicción guardada.
+
+Consulta de comprobación, sin mostrar entradas:
+
+```bash
+python -c 'import sqlite3; c=sqlite3.connect("data/predictions.sqlite"); print(c.execute("SELECT id, created_at, prediction, probability, model FROM predictions ORDER BY id DESC LIMIT 5").fetchall())'
+```
+
+Guion de presentación: [docs/DEMO.md](docs/DEMO.md).
+Preparación de Render y estado pendiente: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## Verificación y límites pendientes
+
+```bash
+pytest -q
+```
+
+Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persistencia,
+contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
+Los tests automatizados no consumen el test reservado del dataset.
+
+Pendientes para el cierre conjunto: revisión de comparación y endpoints con Elena,
+evaluación final en test con importancias e interpretación, y PR de entrega `dev` →
+`main`. Render requiere un servicio autorizado y validación de su URL; no se presenta
+como desplegado hasta comprobar `/health` y `/predict` en remoto.
+
+## Organización
+
+| Ruta | Contenido |
+| --- | --- |
+| `src/eda.py` | EDA e informe reproducible |
+| `src/keras_model.py`, `src/experiments.py` | Redes, búsqueda y selección |
+| `src/tracking.py`, `src/inference.py` | MLflow y paquete de inferencia |
+| `api/` | Contrato, carga, endpoints y SQLite |
+| `demo/app.py` | Streamlit |
+| `docs/` | EDA, experimentos, demo y despliegue |
+| `tests/` | Pruebas automáticas con datos sintéticos |
+
+[Roadmap y reparto original](docs/ROADMAP.md). Ramas `feat/…`, `fix/…` o `docs/…` → PR
+a `dev`. Commits en español. Las tareas se cierran cuando sus criterios se verifican;
+los pasos que dependen de la evaluación final o del servicio externo permanecen abiertos.
