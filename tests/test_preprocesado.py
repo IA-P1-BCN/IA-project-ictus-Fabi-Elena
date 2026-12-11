@@ -79,6 +79,18 @@ def test_transform_record_para_la_api():
     assert not np.isnan(transformed).any()
 
 
+def test_transform_record_admite_bmi_nulo():
+    frame = sample_frame()
+    preprocessor = fit_preprocessor(frame)
+    record = {column: frame.iloc[0][column] for column in FEATURE_COLUMNS}
+    record["bmi"] = None
+
+    transformed = transform_record(preprocessor, record)
+
+    assert transformed.shape == (1, len(preprocessor.get_feature_names_out()))
+    assert not np.isnan(transformed).any()
+
+
 def test_falta_una_columna_obligatoria():
     frame = sample_frame().drop(columns=["bmi"])
 

@@ -92,4 +92,6 @@ def transform_record(preprocessor: ColumnTransformer, record: dict):
     if missing:
         raise PreprocessingError(f"Faltan datos del paciente: {', '.join(missing)}")
     row = pd.DataFrame([{column: record[column] for column in FEATURE_COLUMNS}])
+    for column in NUMERIC_FEATURES + BINARY_FEATURES:
+        row[column] = pd.to_numeric(row[column], errors="coerce")
     return preprocessor.transform(row)

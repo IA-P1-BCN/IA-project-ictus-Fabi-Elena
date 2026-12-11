@@ -67,7 +67,7 @@ cp .env.example .env
 | 1 | Repositorio, Kanban, EDA corto y baseline con scikit-learn | En curso |
 | 2 | Red neuronal densa con Keras y comparación con el baseline | Pendiente |
 | 3 | MLflow con al menos cinco experimentos registrados | En curso |
-| 4 | API FastAPI operativa en local | Pendiente |
+| 4 | API FastAPI operativa en local | En curso |
 | 5 | README e informe completos y demo ensayada | Pendiente |
 
 El detalle de tareas, criterios de aceptación y reparto está en
@@ -116,6 +116,38 @@ Los artefactos quedan en `modelos/baseline/` y `modelos/desbalance/` (ignorados 
 Git). Todavía se incluirán la matriz de confusión, las curvas de pérdida y las
 variables con más peso.
 
+## API
+
+Genera el modelo y arranca la API:
+
+```bash
+python -m src.desbalance
+uvicorn api.app:app --host 127.0.0.1 --port 8000 --reload
+```
+
+- `GET /health`: estado del modelo, umbral y número de variables.
+- `POST /predict`: recibe los datos del paciente y devuelve clase, etiqueta y probabilidad.
+- `GET /docs`: documentación interactiva generada por FastAPI.
+
+Ejemplo:
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d '{
+  "gender": "Male", "age": 67, "hypertension": 0, "heart_disease": 1,
+  "ever_married": "Yes", "work_type": "Private", "Residence_type": "Urban",
+  "avg_glucose_level": 228.69, "bmi": 36.6, "smoking_status": "formerly smoked"
+}'
+```
+
+Respuesta:
+
+```json
+{"prediccion":1,"etiqueta":"ictus","probabilidad":0.817164,"umbral":0.52,"modelo":"RegresionLogisticaBalanceada"}
+```
+
+La API usa `MODEL_DIR` (por defecto `modelos/desbalance`). Si no existen los artefactos,
+`/health` y `/predict` devuelven 503 e indican ejecutar `python -m src.desbalance`.
+
 ## Regla de elección del modelo final
 
 Se elige **solo con métricas de validación**; el test se evalúa una vez al final:
@@ -143,6 +175,7 @@ misma regla sin tocar el test.
 
 Estructura, README, roadmap, descarga del dataset, tablero Kanban, preprocesado común,
 baseline de regresión logística, comparación con el dummy, tratamiento del desbalance
-(`class_weight="balanced"` + umbral 0,52) y regla de elección del modelo final
-completados. El siguiente paso es cerrar el EDA (#3–#5), construir la red Keras
-(#9–#10) y registrar los experimentos de MLflow (#13–#14) para aplicar la regla.
+(`class_weight="balanced"` + umbral 0,52), regla de elección del modelo final y API
+FastAPI (`/health` y `/predict`) completados. El siguiente paso es cerrar el EDA
+(#3–#5), construir la red Keras (#9–#10), registrar los experimentos de MLflow
+(#13–#14) y probar la API (#17/#19).
