@@ -70,6 +70,7 @@ la opción de #23. La UI está en <http://127.0.0.1:5000>.
   cambia esa variable al nuevo backend antes de ejecutar.
 
 Resultados reales y curvas: [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+Comparación baseline vs Keras revisada: [docs/COMPARACION.md](docs/COMPARACION.md).
 Resumen con versiones, IDs de runs y métricas: [docs/experiments.json](docs/experiments.json).
 Modelo candidato para servir: `modelos/selected/` (`config.json`, modelo y preprocesado).
 Los artefactos locales se regeneran, no se descargan del repositorio.
@@ -88,10 +89,16 @@ AUC-ROC. Si ninguno llega a 0,80, se elige el de mayor recall. Implementación e
 `src/selection.py`, conservada y aplicada a los siete runs. Detalle:
 [docs/SELECCION_MODELO.md](docs/SELECCION_MODELO.md).
 
+### Comparación baseline vs Keras
+
+Revisión de #12 en [docs/COMPARACION.md](docs/COMPARACION.md). Con la misma validación,
+la mejor red (`keras_64_32_dropout`) empata en recall (0,820) pero no mejora precisión
+ni F1; la regla elige `logistic_balanced`. No hay evidencia de superioridad de Keras en
+esta comparación.
+
 El candidato tiene baja precisión y genera falsos positivos. La elección reutiliza
-validación y requiere evaluación independiente. La diferencia train–test de #10
-queda pendiente de la comparación revisada (#12) y de la evaluación única de #20.
-No se ajustará el modelo después de mirar el test.
+validación y requiere evaluación independiente. La evaluación única del test y las
+importancias quedan para #20. No se ajustará el modelo después de mirar el test.
 
 ## API local
 
@@ -151,10 +158,10 @@ Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persi
 contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
 Los tests automatizados no consumen el test reservado del dataset.
 
-Pendientes para el cierre conjunto: revisión de comparación y endpoints con Elena,
-evaluación final en test con importancias e interpretación, y PR de entrega `dev` →
-`main`. Render requiere un servicio autorizado y validación de su URL; no se presenta
-como desplegado hasta comprobar `/health` y `/predict` en remoto.
+Pendientes para el cierre conjunto: revisión de endpoints con Elena, evaluación final
+en test con importancias e interpretación (#20) y PR de entrega `dev` → `main`.
+Render requiere un servicio autorizado y validación de su URL; no se presenta como
+desplegado hasta comprobar `/health` y `/predict` en remoto.
 
 ## Organización
 

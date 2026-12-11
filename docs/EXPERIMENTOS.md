@@ -30,7 +30,7 @@ Configuración de la mejor red: capas **64,32**, Dropout **0.5**, learning rate 
 
 Mejor red: 25 épocas ejecutadas; mejores pesos de la época 15. Diferencia train–validación: recall **-0.79 puntos** y AUC-ROC **2.72 puntos**.
 
-Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La diferencia train–test de #10 queda pendiente de la evaluación única del informe #20, tras la revisión de la comparación #12.
+Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La diferencia train–test de #10 queda pendiente de la evaluación única del informe #20, tras la [revisión de la comparación #12](COMPARACION.md).
 
 ## Reproducción y evidencias
 
