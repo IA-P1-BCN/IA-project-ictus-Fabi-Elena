@@ -1,8 +1,14 @@
 # Render · preparación de la tarea #27
 
-**Estado: configuración preparada; servicio remoto todavía no desplegado ni verificado.**
-Hace falta conectar la cuenta de Render y seleccionar el servicio/workspace autorizado.
-No hay una URL pública que se pueda presentar como funcional.
+**Revisado el 14/12/2026: configuración y paquete local preparados; servicio remoto
+sin verificar.** No hay conexión Render instalada en este entorno ni URL pública,
+release o despliegue registrado en el repositorio. Hace falta conectar la cuenta de
+Render y seleccionar el servicio/workspace autorizado antes de verificar la publicación.
+
+El paquete local `dist/model-bundle.zip` sigue disponible y los hashes del modelo y
+del preprocesado coinciden con `config.json`. SHA-256 del ZIP comprobado:
+`b7019bb3ef70768bda842488c73b9e33f29f6061e1d3f1bb644cafe7e7282c73`.
+Si se vuelve a empaquetar el modelo, usar el nuevo hash impreso por el comando.
 
 La plantilla [render.yaml](../render.yaml) sirve el candidato `logistic_balanced` con
 el runtime reducido [requirements-api.txt](../requirements-api.txt), Python 3.12 y

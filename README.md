@@ -158,8 +158,22 @@ Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persi
 contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
 Los tests automatizados no consumen el test reservado del dataset.
 
-Pendientes para el cierre conjunto: revisión de endpoints con Elena, evaluación final
-en test con importancias e interpretación (#20) y PR de entrega `dev` → `main`.
+Estado revisado el **14/12/2026**: **21 tareas cerradas, 2 en curso y 4 pendientes**.
+Elena completó la comparación (#12, PR #35), la revisión de endpoints (#16) y la
+verificación de tests (#19) el 11/12; registró **51 tests passed** en la suite completa.
+
+De Fabiana quedan dos tareas abiertas:
+
+- **#10:** medir e interpretar la diferencia train–test junto a la evaluación final
+  de #20. La comparación y selección de #12 ya están confirmadas; falta esa medición,
+  no rehacer las curvas ni el entrenamiento.
+- **#27:** conectar Render, publicar el paquete preparado, configurar el servicio y
+  comprobar `/health` y `/predict` en una URL pública. El paquete local está listo;
+  todavía no consta una URL ni una release con el artefacto en este repositorio.
+
+El cierre conjunto mantiene pendientes la evaluación final en test con importancias
+e interpretación (#20) y el PR de entrega `dev` → `main` (#22). Los extras de
+validación cruzada (#24) y Docker (#25) corresponden a Elena.
 Render requiere un servicio autorizado y validación de su URL; no se presenta como
 desplegado hasta comprobar `/health` y `/predict` en remoto.
 

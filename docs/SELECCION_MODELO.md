@@ -63,6 +63,8 @@ logísticas y cinco configuraciones Keras. En el lote documentado en
 (recall 0,820, precisión 0,151 y umbral 0,52). La mejor red es
 `keras_64_32_dropout` (recall 0,820, precisión 0,150 y umbral 0,57).
 
-El paquete candidato se copia a `modelos/selected/` para API y demo. La comparación
-está disponible para la revisión de Elena (#12). El test continúa sin evaluar: se
-usará una sola vez después de confirmar la selección, en el informe final (#20).
+El paquete candidato se copia a `modelos/selected/` para API y demo. Elena revisó
+la comparación y confirmó la selección en el [PR #35](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/35)
+del 11/12/2026; #12 está cerrada. El test continúa sin evaluar y se usará una sola
+vez en el informe final (#20), que también debe aportar la comparación train–test
+pendiente de #10. No se volverá a ajustar modelo o umbral mirando el test.

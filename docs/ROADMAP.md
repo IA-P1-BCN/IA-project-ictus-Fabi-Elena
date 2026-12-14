@@ -82,7 +82,20 @@ Project y una persona responsable.
 - #27 queda en curso: Blueprint y transferencia del paquete preparados; falta
   conectar Render, desplegar y verificar una URL pública.
 
-La tabla de comparación (#12), el adaptador de endpoints (#16) y los tests de API
-(#19) están disponibles para revisión de Elena. Sus responsabilidades, la evaluación
-final, los extras de CV/Docker y el cierre `dev` → `main` mantienen su seguimiento
-independiente en el tablero.
+## Revisión de seguimiento · 14/12/2026
+
+Elena completó #12, #16 y #19 el 11/12. El PR #35 incorpora la comparación verificada
+y cinco pruebas adicionales; la suite completa registrada en #19 es de **51 tests**.
+La comparación confirma `logistic_balanced` y el umbral 0,52. El test sigue reservado.
+
+El tablero tiene **21 Done, 2 In Progress y 4 Todo**. Fabiana mantiene **11 de sus
+13 tareas cerradas**; solo #10 y #27 continúan abiertas:
+
+| Tarea | Trabajo que falta | Dependencia actual |
+| --- | --- | --- |
+| #10 · Sobreajuste | Medir e interpretar train–test; curvas y arquitectura ya entregadas | Evaluación final con Elena en #20; #12 ya no está pendiente |
+| #27 · Render | Conectar la cuenta, alojar el paquete, desplegar y verificar una URL | Acceso al servicio Render; ZIP y configuración ya preparados |
+
+Las cuatro tareas Todo son de Elena: #20 (informe final), #22 (cierre y PR a main),
+#24 (validación cruzada) y #25 (Docker). La revisión de estado no consume el test
+reservado ni cambia la selección del modelo.
