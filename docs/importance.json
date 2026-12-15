@@ -1,0 +1,64 @@
+{
+  "dataset_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "importancias": [
+    {
+      "importancia_auc_media": 0.38046502057613163,
+      "importancia_auc_std": 0.026365685737517963,
+      "variable": "age"
+    },
+    {
+      "importancia_auc_media": 0.00759053497942388,
+      "importancia_auc_std": 0.0015356040278644034,
+      "variable": "hypertension"
+    },
+    {
+      "importancia_auc_media": 0.007283950617283952,
+      "importancia_auc_std": 0.008567101673219068,
+      "variable": "work_type"
+    },
+    {
+      "importancia_auc_media": 0.003055555555555545,
+      "importancia_auc_std": 0.00452282143497427,
+      "variable": "avg_glucose_level"
+    },
+    {
+      "importancia_auc_media": 0.002355967078189314,
+      "importancia_auc_std": 0.002120564791425233,
+      "variable": "ever_married"
+    },
+    {
+      "importancia_auc_media": 0.0003148148148148233,
+      "importancia_auc_std": 0.00032767772349890826,
+      "variable": "heart_disease"
+    },
+    {
+      "importancia_auc_media": -9.259259259257746e-05,
+      "importancia_auc_std": 0.0004358304471136839,
+      "variable": "bmi"
+    },
+    {
+      "importancia_auc_media": -0.0002818930041152412,
+      "importancia_auc_std": 0.0009744074772658526,
+      "variable": "Residence_type"
+    },
+    {
+      "importancia_auc_media": -0.0020349794238682995,
+      "importancia_auc_std": 0.0018709678655578618,
+      "variable": "gender"
+    },
+    {
+      "importancia_auc_media": -0.002127572016460899,
+      "importancia_auc_std": 0.004673284802821093,
+      "variable": "smoking_status"
+    }
+  ],
+  "metodo": "Permutación sobre validación (caída de AUC); el test no se usa.",
+  "modelo": "logistic_balanced",
+  "modelo_artefacto": "RegresionLogisticaBalanceada",
+  "repeticiones": 10,
+  "umbral": 0.52,
+  "validacion": {
+    "n": 1022,
+    "positivos": 50
+  }
+}

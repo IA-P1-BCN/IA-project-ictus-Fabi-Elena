@@ -48,4 +48,4 @@ python -m src.final_evaluation
 
 Si el JSON ya existe, el comando reutiliza los resultados y regenera este informe **sin volver a inferir sobre test**. Un bloqueo creado antes de la inferencia impide reintentar silenciosamente una ejecución incompleta. No borrar el registro para ajustar decisiones después de ver test.
 
-La tarea #10 queda respaldada por estas métricas, las curvas y EarlyStopping ya registrados. Elena puede reutilizar los resultados para #20; siguen pendientes sus importancias y el informe final conjunto.
+La tarea #10 queda respaldada por estas métricas, las curvas y EarlyStopping ya registrados. Las importancias y el informe final conjunto están en [INFORME.md](INFORME.md).

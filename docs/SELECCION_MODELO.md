@@ -68,5 +68,6 @@ la comparación y confirmó la selección en el [PR #35](https://github.com/IA-P
 del 11/12/2026; #12 está cerrada. El 15/12 se fijaron los hashes, modelos y umbrales
 en [final_evaluation_plan.json](final_evaluation_plan.json), antes de la evaluación
 única registrada en [GENERALIZACION.md](GENERALIZACION.md). #10 queda completada.
-La selección permanece igual; #20 reutiliza estos resultados para el informe final
-y las importancias. No se volverá a ajustar modelo o umbral mirando el test.
+La selección permanece igual; #20 reutiliza estos resultados en el
+[informe final](INFORME.md) y las importancias. No se volverá a ajustar modelo o umbral
+mirando el test.

@@ -75,5 +75,5 @@ esta comparación. La regla de #15 elige **`logistic_balanced`** como candidato 
 diferencia mínima de precisión (0,1507 frente a 0,1496); la mejor red queda como
 alternativa si se amplían datos o se ajusta más. La precisión sigue siendo baja y el
 test no intervino en esta selección. La evaluación final del 15/12, registrada en
-[GENERALIZACION.md](GENERALIZACION.md), completa #10 y aporta métricas a #20;
-las importancias y la síntesis del informe corresponden a Elena.
+[GENERALIZACION.md](GENERALIZACION.md), completa #10 y aporta métricas a #20; las
+importancias y la síntesis del informe final están en [INFORME.md](INFORME.md).
