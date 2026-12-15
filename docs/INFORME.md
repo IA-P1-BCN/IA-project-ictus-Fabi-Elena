@@ -91,6 +91,16 @@ ruido de la permutación (su desviación es mayor que la media): una vez fijada 
 el resto de variables aporta poco en esta muestra. Es coherente con el EDA de
 [eda.md](eda.md).
 
+## Estabilidad en validación cruzada
+
+La [validación cruzada 5-fold](VALIDACION_CRUZADA.md) sobre el split de entrenamiento
+(3.066 filas) da para `logistic_balanced` un AUC medio de **0,838 ± 0,037** y un
+recall medio de **0,765 ± 0,118**; el baseline sin tratar mantiene recall 0 y AUC
+0,840 ± 0,035. El AUC coincide con validación y test; el recall medio es algo inferior
+al de validación (0,820) y al de test (0,800), porque el umbral 0,52 se eligió en
+validación y cada fold tiene pocos positivos. Refuerza la estabilidad del modelo y su
+límite de precisión.
+
 ## Límites
 
 - Dataset histórico y pequeño; la salida **no es diagnóstico ni riesgo futuro**.
