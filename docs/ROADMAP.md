@@ -82,15 +82,15 @@ Project y una persona responsable.
 
 ## Estado del tablero · 15/12/2026
 
-**25 Done, 1 In Progress y 1 Todo**. Fabiana: **12 de 13 tareas completadas**;
+**26 Done, 1 In Progress y 0 Todo**. Fabiana: **12 de 13 tareas completadas**;
 única pendiente #27 (Render). La conexión no está disponible en esta sesión y el
 acceso al navegador tampoco funciona.
 
-Elena completó #12, #16, #19, #20, #22 y #24. Queda su tarea #25 (Docker). El informe
-final e importancias están en [INFORME.md](INFORME.md); la validación cruzada está en
-[VALIDACION_CRUZADA.md](VALIDACION_CRUZADA.md); la entrega final se integró en `main`
-mediante la PR #40, verificada en un clon limpio con Python 3.12 (59 tests, API y demo)
-sin volver a evaluar test.
+Elena completó #12, #16, #19, #20, #22, #24 y #25. Todas sus tareas están cerradas. El
+informe final e importancias están en [INFORME.md](INFORME.md); la validación cruzada
+está en [VALIDACION_CRUZADA.md](VALIDACION_CRUZADA.md); la API dockerizada está en
+`Dockerfile`; la entrega final se integró en `main` mediante la PR #40, verificada en
+un clon limpio con Python 3.12 (59 tests, API y demo) sin volver a evaluar test.
 
 La evaluación final se realizó una vez sobre los dos modelos fijados en validación,
 sin modificar selección ni umbrales. El plan quedó en el commit `1f41c55` antes de
