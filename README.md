@@ -7,8 +7,8 @@ El dataset no contiene seguimiento prospectivo: la salida **no es diagnóstico,
 riesgo futuro ni una probabilidad clínica calibrada**. La demo usa perfiles ficticios.
 
 El [tablero de trabajo](https://github.com/orgs/IA-P1-BCN/projects/84) contiene tareas,
-responsables y criterios de aceptación. Desarrollo en `dev`; entrega final a `main`
-después de la evaluación y revisión conjunta.
+responsables y criterios de aceptación. Entrega final integrada en `main` mediante la
+[PR #40](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/40).
 
 ## Instalación
 
@@ -170,20 +170,21 @@ contrato HTTP, imputación e igualdad de predicciones antes y después de guarda
 La suite completa pasó el 15/12: **59 tests passed**. Los tests automatizados usan
 datos sintéticos y no vuelven a consultar el conjunto de test real.
 
-Estado de la entrega del **15/12/2026**: **23 tareas cerradas, 1 en curso y 3 pendientes**.
+Estado de la entrega del **15/12/2026**: **24 tareas cerradas, 1 en curso y 2 pendientes**.
 Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye la diferencia train–test
-medida e interpretada; las curvas y EarlyStopping ya estaban entregados.
+medida e interpretada; las curvas y EarlyStopping ya estaban entregados. La #22 se
+verificó en un clon limpio con Python 3.12: 59 tests, API y demo funcionando, sin
+datos ni credenciales versionados.
 
 La única tarea de Fabiana pendiente es **#27, despliegue en Render**. El modelo está
 publicado en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/releases/tag/model-v0.1.0)
 y en `deploy/`; el Blueprint ya fija paquete y SHA-256. Falta conectar la cuenta,
 crear el servicio y comprobar `/health` y `/predict` en una URL pública.
 
-Las tareas de Elena pendientes son: cierre y PR `dev` → `main` (#22), validación
-cruzada (#24) y Docker (#25). El informe final y las importancias ya están en
-[docs/INFORME.md](docs/INFORME.md); #22 debe reutilizar las métricas finales
-registradas sin volver a consultar el test.
-Render se marcará completado cuando se verifiquen sus endpoints remotos.
+Las tareas de Elena pendientes son: validación cruzada del baseline (#24) y Docker
+de la API (#25). La entrega final y el informe con importancias están integrados en
+`main`; el informe reutiliza las métricas finales registradas sin volver a consultar
+el test. Render se marcará completado cuando se verifiquen sus endpoints remotos.
 
 ## Organización
 
