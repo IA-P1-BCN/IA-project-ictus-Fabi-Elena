@@ -2,7 +2,7 @@
 
 Lote `20261210T135246Z`; dataset SHA-256 `644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420`.
 
-Dos baselines y cinco redes usan el mismo split estratificado 60/20/20 y semilla 42. Preprocesado y pesos de clase se ajustan solo en train. Test no se ha evaluado.
+Dos baselines y cinco redes usan el mismo split estratificado 60/20/20 y semilla 42. Preprocesado y pesos de clase se ajustan solo en train. Test no se evalúa en este lote; la evaluación única posterior del modelo seleccionado está en [INFORME.md](INFORME.md).
 
 La búsqueda propia modifica capas, Dropout y learning rate. Cada prueba registra parámetros, métricas homogéneas, curvas y un modelo MLflow pyfunc con preprocesado y umbral incluidos.
 
@@ -30,7 +30,7 @@ Configuración de la mejor red: capas **64,32**, Dropout **0.5**, learning rate 
 
 Mejor red: 25 épocas ejecutadas; mejores pesos de la época 15. Diferencia train–validación: recall **-0.79 puntos** y AUC-ROC **2.72 puntos**.
 
-Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La diferencia train–test de #10 queda pendiente de la evaluación única del informe #20, tras la [revisión de la comparación #12](COMPARACION.md).
+Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La [evaluación única en test](INFORME.md) del modelo seleccionado, con la brecha train–test y las importancias, está en `docs/INFORME.md`.
 
 ## Reproducción y evidencias
 

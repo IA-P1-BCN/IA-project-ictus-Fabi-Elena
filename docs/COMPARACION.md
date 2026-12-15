@@ -71,5 +71,6 @@ arquitectura y umbral reutiliza validación y hace estas cifras optimistas.
 No hay evidencia de que la red neuronal supere a la regresión logística balanceada en
 esta comparación. La regla de #15 elige **`logistic_balanced`** como candidato por una
 diferencia mínima de precisión (0,1507 frente a 0,1496); la mejor red queda como
-alternativa si se amplían datos o se ajusta más. La precisión sigue siendo baja y el
-test no se ha usado: la evaluación final y las importancias corresponden a #20.
+alternativa si se amplían datos o se ajusta más. La precisión sigue siendo baja; la
+evaluación única en test y las importancias del modelo seleccionado están en
+[INFORME.md](INFORME.md).

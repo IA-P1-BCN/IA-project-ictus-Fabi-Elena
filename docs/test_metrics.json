@@ -1,0 +1,135 @@
+{
+  "dataset_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "estrategia": "class_weight=balanced",
+  "gaps": {
+    "f1_gap": -0.014235764235764226,
+    "f1_gap_points": -1.4236,
+    "precision_gap": -0.009650495565988515,
+    "precision_gap_points": -0.965,
+    "recall_gap": -0.008053691275167862,
+    "recall_gap_points": -0.8054,
+    "roc_auc_gap": 0.005269840070075138,
+    "roc_auc_gap_points": 0.527
+  },
+  "importancias": [
+    {
+      "importancia_auc_media": 0.38046502057613163,
+      "importancia_auc_std": 0.026365685737517963,
+      "variable": "age"
+    },
+    {
+      "importancia_auc_media": 0.00759053497942388,
+      "importancia_auc_std": 0.0015356040278644034,
+      "variable": "hypertension"
+    },
+    {
+      "importancia_auc_media": 0.007283950617283952,
+      "importancia_auc_std": 0.008567101673219068,
+      "variable": "work_type"
+    },
+    {
+      "importancia_auc_media": 0.003055555555555545,
+      "importancia_auc_std": 0.00452282143497427,
+      "variable": "avg_glucose_level"
+    },
+    {
+      "importancia_auc_media": 0.002355967078189314,
+      "importancia_auc_std": 0.002120564791425233,
+      "variable": "ever_married"
+    },
+    {
+      "importancia_auc_media": 0.0003148148148148233,
+      "importancia_auc_std": 0.00032767772349890826,
+      "variable": "heart_disease"
+    },
+    {
+      "importancia_auc_media": -9.259259259257746e-05,
+      "importancia_auc_std": 0.0004358304471136839,
+      "variable": "bmi"
+    },
+    {
+      "importancia_auc_media": -0.0002818930041152412,
+      "importancia_auc_std": 0.0009744074772658526,
+      "variable": "Residence_type"
+    },
+    {
+      "importancia_auc_media": -0.0020349794238682995,
+      "importancia_auc_std": 0.0018709678655578618,
+      "variable": "gender"
+    },
+    {
+      "importancia_auc_media": -0.002127572016460899,
+      "importancia_auc_std": 0.004673284802821093,
+      "variable": "smoking_status"
+    }
+  ],
+  "modelo": "logistic_balanced",
+  "modelo_artefacto": "RegresionLogisticaBalanceada",
+  "split": {
+    "test": 1022,
+    "train": 3066,
+    "validation": 1022
+  },
+  "test_evaluado": true,
+  "test_metrics": {
+    "accuracy": 0.7651663405088063,
+    "f1": 0.25,
+    "matriz_confusion": [
+      [
+        742,
+        230
+      ],
+      [
+        10,
+        40
+      ]
+    ],
+    "n": 1022,
+    "positivos": 50,
+    "precision": 0.14814814814814814,
+    "recall": 0.8,
+    "roc_auc": 0.8433127572016461,
+    "umbral": 0.52
+  },
+  "train_metrics": {
+    "accuracy": 0.7504892367906066,
+    "f1": 0.23576423576423577,
+    "matriz_confusion": [
+      [
+        2183,
+        734
+      ],
+      [
+        31,
+        118
+      ]
+    ],
+    "n": 3066,
+    "positivos": 149,
+    "precision": 0.13849765258215962,
+    "recall": 0.7919463087248322,
+    "roc_auc": 0.8485825972717213,
+    "umbral": 0.52
+  },
+  "umbral": 0.52,
+  "validation_metrics": {
+    "accuracy": 0.7651663405088063,
+    "f1": 0.2546583850931677,
+    "matriz_confusion": [
+      [
+        741,
+        231
+      ],
+      [
+        9,
+        41
+      ]
+    ],
+    "n": 1022,
+    "positivos": 50,
+    "precision": 0.15073529411764705,
+    "recall": 0.82,
+    "roc_auc": 0.8373456790123457,
+    "umbral": 0.52
+  }
+}

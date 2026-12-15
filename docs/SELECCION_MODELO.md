@@ -64,5 +64,5 @@ logísticas y cinco configuraciones Keras. En el lote documentado en
 `keras_64_32_dropout` (recall 0,820, precisión 0,150 y umbral 0,57).
 
 El paquete candidato se copia a `modelos/selected/` para API y demo. La comparación
-está disponible para la revisión de Elena (#12). El test continúa sin evaluar: se
-usará una sola vez después de confirmar la selección, en el informe final (#20).
+fue revisada en #12 y el test del modelo seleccionado se evaluó una sola vez en
+[INFORME.md](INFORME.md) (#20).

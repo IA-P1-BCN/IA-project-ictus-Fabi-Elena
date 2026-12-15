@@ -100,6 +100,27 @@ El candidato tiene baja precisión y genera falsos positivos. La elección reuti
 validación y requiere evaluación independiente. La evaluación única del test y las
 importancias quedan para #20. No se ajustará el modelo después de mirar el test.
 
+## Resultados en test
+
+Evaluación **única** del modelo seleccionado (`logistic_balanced`, umbral 0,52):
+
+| Conjunto | Recall | Precisión | F1 | AUC-ROC | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Train | 0,7919 | 0,1385 | 0,2358 | 0,8486 | 0,7505 |
+| Validación | 0,8200 | 0,1507 | 0,2547 | 0,8373 | 0,7652 |
+| **Test** | **0,8000** | **0,1481** | **0,2500** | **0,8433** | **0,7652** |
+
+Matriz de confusión en test: `[[742, 230], [10, 40]]` — se detectan 40 de los 50 ictus
+y se generan 230 falsos positivos. La brecha train–test es **−0,81 puntos de recall** y
+**+0,53 de AUC**, por debajo de 5.
+
+Variables con más peso (permutación sobre validación, caída de AUC): `age` (0,3805),
+muy por delante de `hypertension` (0,0076), `work_type` (0,0073),
+`avg_glucose_level` (0,0031) y `ever_married` (0,0024).
+
+Informe completo: [docs/INFORME.md](docs/INFORME.md). Resultados numéricos:
+[docs/test_metrics.json](docs/test_metrics.json).
+
 ## API local
 
 Después de entrenar:
@@ -158,10 +179,11 @@ Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persi
 contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
 Los tests automatizados no consumen el test reservado del dataset.
 
-Pendientes para el cierre conjunto: revisión de endpoints con Elena, evaluación final
-en test con importancias e interpretación (#20) y PR de entrega `dev` → `main`.
-Render requiere un servicio autorizado y validación de su URL; no se presenta como
-desplegado hasta comprobar `/health` y `/predict` en remoto.
+Pendientes para el cierre conjunto: revisión final, PR de entrega `dev` → `main`
+(#22), validación cruzada del baseline (#24), Docker de la API (#25) y cierre de los
+pendientes de Fabiana (#10, #27). Render requiere un servicio autorizado y validación
+de su URL; no se presenta como desplegado hasta comprobar `/health` y `/predict` en
+remoto.
 
 ## Organización
 
@@ -170,11 +192,12 @@ desplegado hasta comprobar `/health` y `/predict` en remoto.
 | `src/eda.py` | EDA e informe reproducible |
 | `src/keras_model.py`, `src/experiments.py` | Redes, búsqueda y selección |
 | `src/tracking.py`, `src/inference.py` | MLflow y paquete de inferencia |
+| `src/test_report.py` | Evaluación única en test e importancias |
 | `api/` | Contrato, carga, endpoints y SQLite |
 | `demo/app.py` | Streamlit |
-| `docs/` | EDA, experimentos, demo y despliegue |
+| `docs/` | EDA, experimentos, comparación, informe, demo y despliegue |
 | `tests/` | Pruebas automáticas con datos sintéticos |
 
 [Roadmap y reparto original](docs/ROADMAP.md). Ramas `feat/…`, `fix/…` o `docs/…` → PR
 a `dev`. Commits en español. Las tareas se cierran cuando sus criterios se verifican;
-los pasos que dependen de la evaluación final o del servicio externo permanecen abiertos.
+los pasos que dependen del servicio externo permanecen abiertos.
