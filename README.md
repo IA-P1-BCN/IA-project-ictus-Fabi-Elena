@@ -111,6 +111,22 @@ El test ya se evaluó una sola vez: no se vuelven a elegir modelos, entrenar ni 
 umbrales a partir de estos resultados. `python -m src.final_evaluation` reutiliza el
 JSON guardado sin inferir de nuevo.
 
+## Validación cruzada del baseline
+
+**StratifiedKFold de 5 folds** sobre el split de entrenamiento (3.066 filas, 149
+positivos), con el preprocesado ajustado dentro de cada fold y sin usar test:
+
+| Modelo | Recall | Precisión | F1 | AUC-ROC | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `logistic_baseline` (umbral 0,50) | 0,000 ± 0,000 | 0,000 ± 0,000 | 0,000 ± 0,000 | 0,840 ± 0,035 | 0,951 ± 0,001 |
+| `logistic_balanced` (umbral 0,52) | 0,765 ± 0,118 | 0,136 ± 0,019 | 0,230 ± 0,032 | 0,838 ± 0,037 | 0,752 ± 0,016 |
+
+El AUC medio coincide con la validación simple (0,838 frente a 0,837); el recall y el
+F1 medios del modelo balanceado son algo menores (0,765 frente a 0,820; 0,230 frente a
+0,255) porque el umbral se eligió en validación. Detalle en
+[docs/VALIDACION_CRUZADA.md](docs/VALIDACION_CRUZADA.md); resultados:
+[docs/cross_validation.json](docs/cross_validation.json).
+
 ## API local
 
 Después de entrenar o instalar el paquete de `deploy/`:
@@ -167,10 +183,11 @@ pytest -q
 
 Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persistencia,
 contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
-La suite completa pasó el 15/12: **59 tests passed**. Los tests automatizados usan
-datos sintéticos y no vuelven a consultar el conjunto de test real.
+La suite completa tiene ahora **61 tests passed**. Los tests automatizados usan datos
+sintéticos y no vuelven a consultar el conjunto de test real. La verificación de #22 en
+clon limpio se hizo con 59 tests antes de añadir la validación cruzada (#24).
 
-Estado de la entrega del **15/12/2026**: **24 tareas cerradas, 1 en curso y 2 pendientes**.
+Estado de la entrega del **15/12/2026**: **25 tareas cerradas, 1 en curso y 1 pendiente**.
 Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye la diferencia train–test
 medida e interpretada; las curvas y EarlyStopping ya estaban entregados. La #22 se
 verificó en un clon limpio con Python 3.12: 59 tests, API y demo funcionando, sin
@@ -181,10 +198,10 @@ publicado en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-i
 y en `deploy/`; el Blueprint ya fija paquete y SHA-256. Falta conectar la cuenta,
 crear el servicio y comprobar `/health` y `/predict` en una URL pública.
 
-Las tareas de Elena pendientes son: validación cruzada del baseline (#24) y Docker
-de la API (#25). La entrega final y el informe con importancias están integrados en
-`main`; el informe reutiliza las métricas finales registradas sin volver a consultar
-el test. Render se marcará completado cuando se verifiquen sus endpoints remotos.
+La única tarea de Elena pendiente es **Docker de la API (#25)**. La validación cruzada
+(#24), la entrega final y el informe con importancias ya están integrados; el informe
+reutiliza las métricas finales registradas sin volver a consultar el test. Render se
+marcará completado cuando se verifiquen sus endpoints remotos.
 
 ## Organización
 
@@ -194,6 +211,7 @@ el test. Render se marcará completado cuando se verifiquen sus endpoints remoto
 | `src/keras_model.py`, `src/experiments.py` | Redes, búsqueda y selección |
 | `src/tracking.py`, `src/inference.py` | MLflow y paquete de inferencia |
 | `src/importance.py` | Importancias por permutación del modelo seleccionado |
+| `src/cross_validation.py` | StratifiedKFold y métricas por fold del baseline |
 | `src/final_evaluation.py` | Evaluación única en test con plan fijado |
 | `api/` | Contrato, carga, endpoints y SQLite |
 | `demo/app.py` | Streamlit |
