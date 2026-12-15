@@ -1,0 +1,63 @@
+{
+  "dataset_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "random_state": 42,
+  "split": {
+    "train": 3066,
+    "validation": 1022,
+    "test_reserved": 1022
+  },
+  "experiment_batch": "20261210T135246Z",
+  "selected_before_test": "logistic_balanced",
+  "best_keras_before_test": "keras_64_32_dropout",
+  "selection_rule": "Se elige con métricas de validación, nunca con test. Se descartan los modelos con recall < 0.80; si ninguno lo alcanza, se elige el de mayor recall. Entre los candidatos, se elige el de mayor precisión; desempate por F1 y después por AUC-ROC. El test se evalúa una sola vez al final.",
+  "models": {
+    "logistic_balanced": {
+      "kind": "sklearn",
+      "threshold": 0.52,
+      "config_sha256": "85c90a55270fc38968115b4d58c4d7f9ed2f52090cb593619b2b08e7b0df991e",
+      "model_sha256": "3d541c5e496105443c33fa6daf025c040c9945887c62f8c153b83eacad4ae71a",
+      "preprocessor_sha256": "6eb1bde396a816db527875ac54353c4e72e54a99fd5cefea26933db7085be8d0",
+      "parameters": {
+        "class_weight": "balanced",
+        "seed": 42
+      },
+      "training_versions": {
+        "mlflow": "3.18.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "tensorflow": "2.22.0",
+        "keras": "3.16.0",
+        "python": "3.12.14"
+      }
+    },
+    "keras_64_32_dropout": {
+      "kind": "keras",
+      "threshold": 0.57,
+      "config_sha256": "e763be274501f7345f792014443592d9a84a047425dc542584585a2854c60c3c",
+      "model_sha256": "3cf57ed2398b644b11fe234a7145cba9c04ed8cde72faf1c60ecac314a24307b",
+      "preprocessor_sha256": "6eb1bde396a816db527875ac54353c4e72e54a99fd5cefea26933db7085be8d0",
+      "parameters": {
+        "name": "keras_64_32_dropout",
+        "units": "64,32",
+        "dropout": 0.5,
+        "learning_rate": 0.001,
+        "batch_size": 64,
+        "epochs": 80,
+        "patience": 10,
+        "seed": 42
+      },
+      "training_versions": {
+        "mlflow": "3.18.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "tensorflow": "2.22.0",
+        "keras": "3.16.0",
+        "python": "3.12.14"
+      }
+    }
+  }
+}
