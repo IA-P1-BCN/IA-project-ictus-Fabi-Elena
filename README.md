@@ -151,6 +151,24 @@ curl -sS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{
 hashes detectan corrupción, pero no hacen confiable un archivo de terceros: carga
 únicamente artefactos propios, porque joblib utiliza pickle.
 
+## Docker
+
+La imagen contiene la API, `src`, `requirements-api.txt` y el bundle verificado
+`deploy/model-bundle.zip` (SHA-256 comprobado en el build); no incluye dataset, modelos
+locales, credenciales ni MLflow. Se ejecuta como usuario no root y define un healthcheck.
+
+```bash
+docker build -t ictus-api:local .
+docker run --rm -p 8000:8000 ictus-api:local
+# Persistir las predicciones en un volumen:
+docker run --rm -p 8000:8000 -v ictus_predictions:/app/data ictus-api:local
+```
+
+`GET /health`, `POST /predict` y `/docs` funcionan igual que en local.
+`PREDICTIONS_DB=` desactiva SQLite; `MODEL_DIR` permite apuntar a otro bundle dentro
+del contenedor. El modelo y el preprocesado se instalan en la imagen; no se entrena ni
+describe el dataset al arrancar.
+
 ## Demo y persistencia
 
 ```bash
@@ -187,7 +205,7 @@ La suite completa tiene ahora **61 tests passed**. Los tests automatizados usan 
 sintéticos y no vuelven a consultar el conjunto de test real. La verificación de #22 en
 clon limpio se hizo con 59 tests antes de añadir la validación cruzada (#24).
 
-Estado de la entrega del **15/12/2026**: **25 tareas cerradas, 1 en curso y 1 pendiente**.
+Estado de la entrega del **15/12/2026**: **26 tareas cerradas, 1 en curso y 0 pendientes**.
 Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye la diferencia train–test
 medida e interpretada; las curvas y EarlyStopping ya estaban entregados. La #22 se
 verificó en un clon limpio con Python 3.12: 59 tests, API y demo funcionando, sin
@@ -198,10 +216,11 @@ publicado en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-i
 y en `deploy/`; el Blueprint ya fija paquete y SHA-256. Falta conectar la cuenta,
 crear el servicio y comprobar `/health` y `/predict` en una URL pública.
 
-La única tarea de Elena pendiente es **Docker de la API (#25)**. La validación cruzada
-(#24), la entrega final y el informe con importancias ya están integrados; el informe
-reutiliza las métricas finales registradas sin volver a consultar el test. Render se
-marcará completado cuando se verifiquen sus endpoints remotos.
+Todas las tareas de Elena están completadas, incluidas la validación cruzada (#24) y la
+API dockerizada (#25). La entrega final y el informe con importancias están integrados;
+el informe reutiliza las métricas finales registradas sin volver a consultar el test.
+La única tarea abierta es **#27 Render** (Fabiana); se marcará completada cuando se
+verifiquen sus endpoints remotos.
 
 ## Organización
 
@@ -214,6 +233,7 @@ marcará completado cuando se verifiquen sus endpoints remotos.
 | `src/cross_validation.py` | StratifiedKFold y métricas por fold del baseline |
 | `src/final_evaluation.py` | Evaluación única en test con plan fijado |
 | `api/` | Contrato, carga, endpoints y SQLite |
+| `Dockerfile`, `.dockerignore` | Imagen de la API con bundle verificado |
 | `demo/app.py` | Streamlit |
 | `docs/` | EDA, experimentos, comparación, generalización, informe, demo y despliegue |
 | `tests/` | Pruebas automáticas con datos sintéticos |

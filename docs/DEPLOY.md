@@ -30,6 +30,18 @@ El instalador rechaza hashes incorrectos, ficheros extra, rutas arbitrarias y pa
 de más de 50 MiB descomprimidos. Solo debe instalarse un paquete propio: los hashes
 detectan cambios, pero no hacen confiable un pickle/joblib de terceros.
 
+## Docker local
+
+```bash
+docker build -t ictus-api:local .
+docker run --rm -p 8000:8000 -v ictus_predictions:/app/data ictus-api:local
+```
+
+La imagen instala `requirements-api.txt` y el bundle de `deploy/` verificando su SHA-256
+en el build; incluye modelo y preprocesado, no dataset ni credenciales, ejecuta como
+usuario no root y trae healthcheck. `curl http://127.0.0.1:8000/health` debe devolver
+`logistic_balanced`. El volumen conserva `data/predictions.sqlite` entre ejecuciones.
+
 ## Paso externo pendiente
 
 1. Conectar Render y autorizar acceso a este repositorio privado.
