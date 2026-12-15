@@ -67,3 +67,30 @@ Project y una persona responsable.
 - Conventional commits en español.
 - El test se mira una sola vez, después de elegir modelo y umbral con validación.
 - Las métricas se calculan siempre con las mismas definiciones y se registran en MLflow.
+
+## Entrega de Fabiana · 15/12/2026
+
+- Datos y EDA (#3–#5): descarga validada, diccionario, nulos, gráficos e informe reproducible.
+- Keras y sobreajuste (#9, #10): cinco configuraciones, EarlyStopping, curvas,
+  arquitectura justificada y comparación train–test final en [GENERALIZACION.md](GENERALIZACION.md).
+- MLflow y búsqueda (#13, #14, #23): siete runs, parámetros, métricas y artefactos pyfunc.
+- Servicio y demo (#17, #18, #26): paquete validado, Pydantic, API, Streamlit y SQLite.
+- Documentación (#21): instalación, reproducción, límites, resultados finales y demo.
+- #27: modelo publicado en release y paquete de 3,35 KB incluido en `deploy/` con
+  SHA-256. Blueprint preparado para el repo privado. Falta conectar Render y
+  verificar los endpoints públicos; no se declara desplegado.
+
+## Estado del tablero · 15/12/2026
+
+**24 Done, 1 In Progress y 2 Todo**. Fabiana: **12 de 13 tareas completadas**;
+única pendiente #27 (Render). La conexión no está disponible en esta sesión y el
+acceso al navegador tampoco funciona.
+
+Elena completó #12, #16, #19, #20 y #22. Quedan sus tareas #24 (validación cruzada) y
+#25 (Docker). El informe final e importancias están en [INFORME.md](INFORME.md); la
+entrega final se integró en `main` mediante la PR #40, verificada en un clon limpio con
+Python 3.12 (59 tests, API y demo) sin volver a evaluar test.
+
+La evaluación final se realizó una vez sobre los dos modelos fijados en validación,
+sin modificar selección ni umbrales. El plan quedó en el commit `1f41c55` antes de
+inferir. El código reutiliza las métricas guardadas y bloquea reintentos incompletos.
