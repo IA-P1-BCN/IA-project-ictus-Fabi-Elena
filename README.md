@@ -46,6 +46,8 @@ Si Kaggle no es accesible desde Python, descarga el ZIP original desde su web y 
 Diccionario, nulos, gráficos y decisiones: [docs/eda.md](docs/eda.md).
 Las relaciones se exploran solo en train. CSV, caché, modelos, base de datos de
 predicciones y runs de MLflow **no se suben a Git**; los informes contienen agregados.
+La única excepción es el paquete de inferencia seleccionado de 3,35 KB en `deploy/`,
+versionado con SHA-256 para desplegar desde este repositorio privado sin otra credencial.
 
 ## Entrenamiento, búsqueda y MLflow
 
@@ -73,7 +75,8 @@ Resultados reales y curvas: [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 Comparación baseline vs Keras revisada: [docs/COMPARACION.md](docs/COMPARACION.md).
 Resumen con versiones, IDs de runs y métricas: [docs/experiments.json](docs/experiments.json).
 Modelo candidato para servir: `modelos/selected/` (`config.json`, modelo y preprocesado).
-Los artefactos locales se regeneran, no se descargan del repositorio.
+Los artefactos de entrenamiento se regeneran. Para servir el modelo seleccionado sin
+reentrenar, instala el paquete verificado de `deploy/` según [DEPLOY.md](docs/DEPLOY.md).
 
 Para reproducir por separado el trabajo previo de Elena:
 
@@ -96,13 +99,20 @@ la mejor red (`keras_64_32_dropout`) empata en recall (0,820) pero no mejora pre
 ni F1; la regla elige `logistic_balanced`. No hay evidencia de superioridad de Keras en
 esta comparación.
 
-El candidato tiene baja precisión y genera falsos positivos. La elección reutiliza
-validación y requiere evaluación independiente. La evaluación única del test y las
-importancias quedan para #20. No se ajustará el modelo después de mirar el test.
+El modelo tiene baja precisión y genera falsos positivos. La evaluación final del
+15/12, con pesos y umbrales fijados previamente, dio recall **0,800**, precisión
+**0,148**, F1 **0,250** y AUC-ROC **0,843** para la logística. La mejor red obtuvo
+recall **0,780** y AUC **0,841**; su brecha train–test es de **3,21 puntos de recall**
+y **2,39 de AUC**, sin superar la alerta de 5 puntos.
+
+Métricas, matrices e interpretación de #10: [docs/GENERALIZACION.md](docs/GENERALIZACION.md).
+El test ya se evaluó una sola vez: no se vuelven a elegir modelos, entrenar ni ajustar
+umbrales a partir de estos resultados. `python -m src.final_evaluation` reutiliza el
+JSON guardado sin inferir de nuevo. Las importancias y el informe conjunto siguen en #20.
 
 ## API local
 
-Después de entrenar:
+Después de entrenar o instalar el paquete de `deploy/`:
 
 ```bash
 uvicorn api.main:app --host 127.0.0.1 --port 8000
@@ -146,7 +156,7 @@ python -c 'import sqlite3; c=sqlite3.connect("data/predictions.sqlite"); print(c
 ```
 
 Guion de presentación: [docs/DEMO.md](docs/DEMO.md).
-Preparación de Render y estado pendiente: [docs/DEPLOY.md](docs/DEPLOY.md).
+Paquete publicado, configuración de Render y conexión pendiente: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Verificación y límites pendientes
 
@@ -156,26 +166,22 @@ pytest -q
 
 Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persistencia,
 contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
-Los tests automatizados no consumen el test reservado del dataset.
+La suite completa pasó el 15/12: **57 tests passed**. Los tests automatizados usan
+datos sintéticos y no vuelven a consultar el conjunto de test real.
 
-Estado revisado el **14/12/2026**: **21 tareas cerradas, 2 en curso y 4 pendientes**.
-Elena completó la comparación (#12, PR #35), la revisión de endpoints (#16) y la
-verificación de tests (#19) el 11/12; registró **51 tests passed** en la suite completa.
+Estado de la entrega del **15/12/2026**: **22 tareas cerradas, 1 en curso y 4 pendientes**.
+Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye ahora la diferencia
+train–test medida e interpretada; las curvas y EarlyStopping ya estaban entregados.
 
-De Fabiana quedan dos tareas abiertas:
+La única tarea de Fabiana pendiente es **#27, despliegue en Render**. El modelo está
+publicado en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/releases/tag/model-v0.1.0)
+y en `deploy/`; el Blueprint ya fija paquete y SHA-256. Falta conectar la cuenta,
+crear el servicio y comprobar `/health` y `/predict` en una URL pública.
 
-- **#10:** medir e interpretar la diferencia train–test junto a la evaluación final
-  de #20. La comparación y selección de #12 ya están confirmadas; falta esa medición,
-  no rehacer las curvas ni el entrenamiento.
-- **#27:** conectar Render, publicar el paquete preparado, configurar el servicio y
-  comprobar `/health` y `/predict` en una URL pública. El paquete local está listo;
-  todavía no consta una URL ni una release con el artefacto en este repositorio.
-
-El cierre conjunto mantiene pendientes la evaluación final en test con importancias
-e interpretación (#20) y el PR de entrega `dev` → `main` (#22). Los extras de
-validación cruzada (#24) y Docker (#25) corresponden a Elena.
-Render requiere un servicio autorizado y validación de su URL; no se presenta como
-desplegado hasta comprobar `/health` y `/predict` en remoto.
+Las tareas de Elena siguen abiertas: importancias e informe final (#20), cierre y
+PR `dev` → `main` (#22), validación cruzada (#24) y Docker (#25). #20 puede reutilizar
+las métricas finales registradas sin volver a consultar el test.
+Render se marcará completado cuando se verifiquen sus endpoints remotos.
 
 ## Organización
 
@@ -191,4 +197,4 @@ desplegado hasta comprobar `/health` y `/predict` en remoto.
 
 [Roadmap y reparto original](docs/ROADMAP.md). Ramas `feat/…`, `fix/…` o `docs/…` → PR
 a `dev`. Commits en español. Las tareas se cierran cuando sus criterios se verifican;
-los pasos que dependen de la evaluación final o del servicio externo permanecen abiertos.
+los pasos de cierre conjunto o verificación del servicio externo permanecen abiertos.

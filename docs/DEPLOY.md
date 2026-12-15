@@ -1,53 +1,50 @@
-# Render · preparación de la tarea #27
+# Render · tarea #27
 
-**Revisado el 14/12/2026: configuración y paquete local preparados; servicio remoto
-sin verificar.** No hay conexión Render instalada en este entorno ni URL pública,
-release o despliegue registrado en el repositorio. Hace falta conectar la cuenta de
-Render y seleccionar el servicio/workspace autorizado antes de verificar la publicación.
+**15/12/2026: paquete publicado y Blueprint preparado; servicio remoto pendiente de
+conexión.** El plugin Render no está conectado y el acceso al navegador de esta sesión
+no está disponible. No hay una URL pública verificada; #27 sigue abierta.
 
-El paquete local `dist/model-bundle.zip` sigue disponible y los hashes del modelo y
-del preprocesado coinciden con `config.json`. SHA-256 del ZIP comprobado:
+## Artefacto listo
+
+[Release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/releases/tag/model-v0.1.0):
+`model-bundle.zip` y `model-bundle.sha256`. GitHub confirma el SHA-256 del asset:
 `b7019bb3ef70768bda842488c73b9e33f29f6061e1d3f1bb644cafe7e7282c73`.
-Si se vuelve a empaquetar el modelo, usar el nuevo hash impreso por el comando.
 
-La plantilla [render.yaml](../render.yaml) sirve el candidato `logistic_balanced` con
-el runtime reducido [requirements-api.txt](../requirements-api.txt), Python 3.12 y
-`/health` como comprobación. El entrenamiento se realiza localmente; el build remoto
-instala un paquete con SHA-256 comprobado, sin descargar el dataset ni reentrenar.
+El repositorio es privado, así que una URL de release no es accesible sin autenticar.
+Para evitar una credencial adicional, el mismo paquete de **3.350 bytes** está en
+[deploy/](../deploy/). Contiene solo modelo, preprocesado y manifiesto, sin CSV,
+base de predicciones ni credenciales. Render lo obtiene al clonar el repo autorizado.
 
-## Preparar el artefacto
+El [Blueprint](../render.yaml) usa Python 3.12 y el runtime reducido de sklearn,
+instala el ZIP local comprobando SHA-256 y sirve `logistic_balanced`, umbral 0,52.
+No descarga el dataset ni reentrena. URL y hash no requieren entrada manual.
+
+Para instalar localmente sin entrenar:
 
 ```bash
-python -m src.experiments
-python scripts/package_model.py
+python scripts/install_bundle.py --archive deploy/model-bundle.zip --sha256 b7019bb3ef70768bda842488c73b9e33f29f6061e1d3f1bb644cafe7e7282c73
+uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-El segundo comando crea `dist/model-bundle.zip` e imprime su SHA-256. Contiene únicamente
-`config.json`, modelo y preprocesado, sin CSV, base de predicciones ni credenciales.
-`dist/` está ignorado por Git. Publicar ese ZIP como artefacto de una versión autorizada
-o alojamiento HTTPS accesible desde Render; usar la URL de descarga directa en
-`MODEL_BUNDLE_URL` y el hash impreso en `MODEL_BUNDLE_SHA256`.
-
 El instalador rechaza hashes incorrectos, ficheros extra, rutas arbitrarias y paquetes
-de más de 50 MiB descomprimidos. Solo debe instalarse un paquete generado por el proyecto.
-El hash detecta cambios; no sustituye la confianza en el origen de un pickle/joblib.
+de más de 50 MiB descomprimidos. Solo debe instalarse un paquete propio: los hashes
+detectan cambios, pero no hacen confiable un pickle/joblib de terceros.
 
-## Crear o configurar el servicio
+## Paso externo pendiente
 
-1. Conectar Render con este repositorio y usar el Blueprint de la rama `dev`.
-2. Introducir URL y SHA-256 del artefacto. El Blueprint usa el plan gratuito y no
-   configura despliegue automático. Confirmar que ese plan sigue disponible al crear
-   el servicio; no seleccionar un plan de pago sin autorización.
-3. Ejecutar el despliegue y comprobar `/health`, `/docs` y el ejemplo ficticio del
-   README en `/predict`. Comprobar además que un cuerpo inválido devuelve 422.
-4. Documentar aquí la URL y el resultado de esas comprobaciones antes de cerrar #27.
+1. Conectar Render y autorizar acceso a este repositorio privado.
+2. Crear un Blueprint con `render.yaml` de la rama `dev`, servicio `ictus-fabi-elena`.
+   La plantilla selecciona plan gratuito, región Frankfurt y despliegue automático
+   desactivado. Comprobar la disponibilidad del plan al crear; no elegir uno de pago.
+3. Desplegar. Todas las variables están declaradas; `PREDICTIONS_DB` vacío desactiva
+   persistencia remota porque el disco gratuito no conserva SQLite de forma duradera.
+4. Verificar `/health` (200 y nombre del modelo), `/docs`, un perfil ficticio en
+   `/predict` (200 y versión del modelo) y una entrada inválida (422). Registrar URL, commit y resultados
+   aquí y en README; solo entonces cerrar #27 y moverla a Done.
 
-La persistencia se desactiva en este Blueprint: SQLite local no es almacenamiento
-duradero en un servicio sin disco persistente. #26 queda disponible y comprobado en
-local. Para persistencia remota habrá que configurar un almacenamiento autorizado.
-
-Si una futura selección elige Keras, `requirements-api.txt` y el tamaño de instancia
-necesitan revisión para incluir TensorFlow/Keras; esta plantilla está preparada para
-el candidato sklearn actual. No cargar perfiles reales en la demo pública.
+La inferencia y el instalador están cubiertos por pruebas locales. Estas pruebas no
+sustituyen una verificación del servicio público. No introducir perfiles reales.
+Si una futura selección utiliza Keras, revisar runtime e instancia para TensorFlow;
+esta configuración corresponde únicamente al modelo sklearn ya fijado.
 
 Fuente: [referencia oficial de Render Blueprints](https://render.com/docs/blueprint-spec).

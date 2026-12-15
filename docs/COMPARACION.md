@@ -7,7 +7,9 @@
 - **50 positivos** en validación; todos los modelos usan el mismo dataset
   (`644d473b…`).
 - Preprocesado y pesos de clase ajustados solo con train.
-- Las métricas son de **validación**. El test sigue reservado (`test_evaluated: false`).
+- Las métricas son de **validación**. El snapshot de experimentos conserva
+  `test_evaluated: false` porque se registró antes de consultar test. La evaluación
+  final posterior está separada en [GENERALIZACION.md](GENERALIZACION.md).
 - La selección aplica la regla de #15: recall ≥ 0,80; después mayor precisión; desempate
   por F1 y AUC-ROC.
 
@@ -72,4 +74,6 @@ No hay evidencia de que la red neuronal supere a la regresión logística balanc
 esta comparación. La regla de #15 elige **`logistic_balanced`** como candidato por una
 diferencia mínima de precisión (0,1507 frente a 0,1496); la mejor red queda como
 alternativa si se amplían datos o se ajusta más. La precisión sigue siendo baja y el
-test no se ha usado: la evaluación final y las importancias corresponden a #20.
+test no intervino en esta selección. La evaluación final del 15/12, registrada en
+[GENERALIZACION.md](GENERALIZACION.md), completa #10 y aporta métricas a #20;
+las importancias y la síntesis del informe corresponden a Elena.

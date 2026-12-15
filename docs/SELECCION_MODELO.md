@@ -65,6 +65,8 @@ logísticas y cinco configuraciones Keras. En el lote documentado en
 
 El paquete candidato se copia a `modelos/selected/` para API y demo. Elena revisó
 la comparación y confirmó la selección en el [PR #35](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/35)
-del 11/12/2026; #12 está cerrada. El test continúa sin evaluar y se usará una sola
-vez en el informe final (#20), que también debe aportar la comparación train–test
-pendiente de #10. No se volverá a ajustar modelo o umbral mirando el test.
+del 11/12/2026; #12 está cerrada. El 15/12 se fijaron los hashes, modelos y umbrales
+en [final_evaluation_plan.json](final_evaluation_plan.json), antes de la evaluación
+única registrada en [GENERALIZACION.md](GENERALIZACION.md). #10 queda completada.
+La selección permanece igual; #20 reutiliza estos resultados para el informe final
+y las importancias. No se volverá a ajustar modelo o umbral mirando el test.
