@@ -30,7 +30,7 @@ Configuración de la mejor red: capas **64,32**, Dropout **0.5**, learning rate 
 
 Mejor red: 25 épocas ejecutadas; mejores pesos de la época 15. Diferencia train–validación: recall **-0.79 puntos** y AUC-ROC **2.72 puntos**.
 
-Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La diferencia train–test de #10 queda pendiente de la evaluación única del informe #20, tras la [revisión de la comparación #12](COMPARACION.md).
+Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La diferencia train–test de #10 se midió el 15/12, después de la [confirmación de #12](COMPARACION.md): +3,21 puntos de recall y +2,39 de AUC para la mejor red. Resultados e interpretación en [GENERALIZACION.md](GENERALIZACION.md). Este documento y `experiments.json` conservan el registro histórico de validación; el test posterior no cambia la selección.
 
 ## Reproducción y evidencias
 
@@ -42,3 +42,12 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 El resumen agregado y los IDs están en [experiments.json](experiments.json). Los runs/artefactos locales de MLflow no se versionan; se regeneran con el comando. `modelos/selected/` es el candidato para API y demo, no un modelo clínicamente validado.
 
 Fuentes técnicas: [EarlyStopping](https://keras.io/api/callbacks/early_stopping/) y [MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/).
+
+## Registro posterior de la evaluación final · 15/12/2026
+
+Las métricas agregadas de `final_evaluation.json` se añadieron a los runs originales
+de `logistic_balanced` (`5fcc2d4c5dec4f138cf53253d5322caf`) y
+`keras_64_32_dropout` (`0c281e10c195494c9345c7102bfd2274`), con prefijos
+`final_train_`, `final_test_` y `final_gap_points_`. Se guardaron plan, JSON e informe
+en `final_evaluation/` y se verificó la lectura de las métricas desde MLflow.
+No se reentrenó ni se repitió la inferencia para registrar estos resultados.

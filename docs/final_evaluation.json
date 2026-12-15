@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "evaluated_at": "2026-12-15T10:11:44.061555+00:00",
+  "test_evaluated": true,
+  "selection_changed_after_test": false,
+  "plan_sha256": "2bf0aee42d6d657d6e241a642c2fedbcb4921d0ea8340b62698736e9e9bcdd9c",
+  "plan": {
+    "dataset_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+    "random_state": 42,
+    "split": {
+      "train": 3066,
+      "validation": 1022,
+      "test_reserved": 1022
+    },
+    "experiment_batch": "20261210T135246Z",
+    "selected_before_test": "logistic_balanced",
+    "best_keras_before_test": "keras_64_32_dropout",
+    "selection_rule": "Se elige con métricas de validación, nunca con test. Se descartan los modelos con recall < 0.80; si ninguno lo alcanza, se elige el de mayor recall. Entre los candidatos, se elige el de mayor precisión; desempate por F1 y después por AUC-ROC. El test se evalúa una sola vez al final.",
+    "models": {
+      "logistic_balanced": {
+        "kind": "sklearn",
+        "threshold": 0.52,
+        "config_sha256": "85c90a55270fc38968115b4d58c4d7f9ed2f52090cb593619b2b08e7b0df991e",
+        "model_sha256": "3d541c5e496105443c33fa6daf025c040c9945887c62f8c153b83eacad4ae71a",
+        "preprocessor_sha256": "6eb1bde396a816db527875ac54353c4e72e54a99fd5cefea26933db7085be8d0",
+        "parameters": {
+          "class_weight": "balanced",
+          "seed": 42
+        },
+        "training_versions": {
+          "mlflow": "3.18.1",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "scikit-learn": "1.10.0",
+          "joblib": "1.6.0",
+          "tensorflow": "2.22.0",
+          "keras": "3.16.0",
+          "python": "3.12.14"
+        }
+      },
+      "keras_64_32_dropout": {
+        "kind": "keras",
+        "threshold": 0.57,
+        "config_sha256": "e763be274501f7345f792014443592d9a84a047425dc542584585a2854c60c3c",
+        "model_sha256": "3cf57ed2398b644b11fe234a7145cba9c04ed8cde72faf1c60ecac314a24307b",
+        "preprocessor_sha256": "6eb1bde396a816db527875ac54353c4e72e54a99fd5cefea26933db7085be8d0",
+        "parameters": {
+          "name": "keras_64_32_dropout",
+          "units": "64,32",
+          "dropout": 0.5,
+          "learning_rate": 0.001,
+          "batch_size": 64,
+          "epochs": 80,
+          "patience": 10,
+          "seed": 42
+        },
+        "training_versions": {
+          "mlflow": "3.18.1",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "scikit-learn": "1.10.0",
+          "joblib": "1.6.0",
+          "tensorflow": "2.22.0",
+          "keras": "3.16.0",
+          "python": "3.12.14"
+        }
+      }
+    }
+  },
+  "models": {
+    "logistic_balanced": {
+      "train": {
+        "n": 3066,
+        "positivos": 149,
+        "umbral": 0.52,
+        "accuracy": 0.7504892367906066,
+        "recall": 0.7919463087248322,
+        "precision": 0.13849765258215962,
+        "f1": 0.23576423576423577,
+        "roc_auc": 0.8485825972717213,
+        "matriz_confusion": [
+          [
+            2183,
+            734
+          ],
+          [
+            31,
+            118
+          ]
+        ]
+      },
+      "test": {
+        "n": 1022,
+        "positivos": 50,
+        "umbral": 0.52,
+        "accuracy": 0.7651663405088063,
+        "recall": 0.8,
+        "precision": 0.14814814814814814,
+        "f1": 0.25,
+        "roc_auc": 0.8433127572016461,
+        "matriz_confusion": [
+          [
+            742,
+            230
+          ],
+          [
+            10,
+            40
+          ]
+        ]
+      },
+      "validation": {
+        "n": 1022,
+        "positivos": 50,
+        "umbral": 0.52,
+        "accuracy": 0.7651663405088063,
+        "recall": 0.82,
+        "precision": 0.15073529411764705,
+        "f1": 0.2546583850931677,
+        "roc_auc": 0.8373456790123457,
+        "matriz_confusion": [
+          [
+            741,
+            231
+          ],
+          [
+            9,
+            41
+          ]
+        ]
+      },
+      "gap_points": {
+        "recall": -0.8053691275167862,
+        "precision": -0.9650495565988515,
+        "f1": -1.4235764235764226,
+        "roc_auc": 0.5269840070075138,
+        "accuracy": -1.4677103718199636
+      }
+    },
+    "keras_64_32_dropout": {
+      "train": {
+        "n": 3066,
+        "positivos": 149,
+        "umbral": 0.57,
+        "accuracy": 0.7628832354859753,
+        "recall": 0.8120805369127517,
+        "precision": 0.1475609756097561,
+        "f1": 0.24974200206398348,
+        "roc_auc": 0.8647893740236015,
+        "matriz_confusion": [
+          [
+            2218,
+            699
+          ],
+          [
+            28,
+            121
+          ]
+        ]
+      },
+      "test": {
+        "n": 1022,
+        "positivos": 50,
+        "umbral": 0.57,
+        "accuracy": 0.7671232876712328,
+        "recall": 0.78,
+        "precision": 0.14661654135338345,
+        "f1": 0.2468354430379747,
+        "roc_auc": 0.8409053497942387,
+        "matriz_confusion": [
+          [
+            745,
+            227
+          ],
+          [
+            11,
+            39
+          ]
+        ]
+      },
+      "validation": {
+        "n": 1022,
+        "positivos": 50,
+        "umbral": 0.57,
+        "accuracy": 0.7632093933463796,
+        "recall": 0.82,
+        "precision": 0.14963503649635038,
+        "f1": 0.25308641975308643,
+        "roc_auc": 0.8375720164609054,
+        "matriz_confusion": [
+          [
+            739,
+            233
+          ],
+          [
+            9,
+            41
+          ]
+        ]
+      },
+      "gap_points": {
+        "recall": 3.20805369127517,
+        "precision": 0.09444342563726393,
+        "f1": 0.29065590260087815,
+        "roc_auc": 2.3884024229362755,
+        "accuracy": -0.4240052185257581
+      }
+    }
+  }
+}

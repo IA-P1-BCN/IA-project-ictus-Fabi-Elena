@@ -19,6 +19,8 @@ mlartifacts/
 mlflow.db*
 .cache/
 dist/
+docs/final_evaluation.json.lock
+docs/final_evaluation.json.tmp
 *.keras
 *.h5
 *.joblib

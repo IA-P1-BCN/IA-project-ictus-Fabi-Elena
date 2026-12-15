@@ -68,34 +68,28 @@ Project y una persona responsable.
 - El test se mira una sola vez, después de elegir modelo y umbral con validación.
 - Las métricas se calculan siempre con las mismas definiciones y se registran en MLflow.
 
-## Entrega de Fabiana · 10/12/2026
+## Entrega de Fabiana · 15/12/2026
 
 - Datos y EDA (#3–#5): descarga validada, diccionario, nulos, gráficos e informe reproducible.
-- Keras (#9): cinco configuraciones con Dropout, semillas y EarlyStopping.
-- MLflow y búsqueda (#13, #14, #23): siete runs completos, parámetros, métricas,
-  artefactos pyfunc y comparación en `docs/EXPERIMENTOS.md`.
-- Servicio y demo (#17, #18, #26): carga de paquete, contrato Pydantic, API,
-  Streamlit y persistencia SQLite con pruebas de integración.
-- Documentación (#21): instalación, reproducción, límites y guion de demo.
-- #10 queda en curso: curvas y control train–validación terminados; falta medir e
-  interpretar train–test después de la selección final y junto al informe #20.
-- #27 queda en curso: Blueprint y transferencia del paquete preparados; falta
-  conectar Render, desplegar y verificar una URL pública.
+- Keras y sobreajuste (#9, #10): cinco configuraciones, EarlyStopping, curvas,
+  arquitectura justificada y comparación train–test final en [GENERALIZACION.md](GENERALIZACION.md).
+- MLflow y búsqueda (#13, #14, #23): siete runs, parámetros, métricas y artefactos pyfunc.
+- Servicio y demo (#17, #18, #26): paquete validado, Pydantic, API, Streamlit y SQLite.
+- Documentación (#21): instalación, reproducción, límites, resultados finales y demo.
+- #27: modelo publicado en release y paquete de 3,35 KB incluido en `deploy/` con
+  SHA-256. Blueprint preparado para el repo privado. Falta conectar Render y
+  verificar los endpoints públicos; no se declara desplegado.
 
-## Revisión de seguimiento · 14/12/2026
+## Estado del tablero · 15/12/2026
 
-Elena completó #12, #16 y #19 el 11/12. El PR #35 incorpora la comparación verificada
-y cinco pruebas adicionales; la suite completa registrada en #19 es de **51 tests**.
-La comparación confirma `logistic_balanced` y el umbral 0,52. El test sigue reservado.
+**22 Done, 1 In Progress y 4 Todo**. Fabiana: **12 de 13 tareas completadas**;
+única pendiente #27 (Render). La conexión no está disponible en esta sesión y el
+acceso al navegador tampoco funciona.
 
-El tablero tiene **21 Done, 2 In Progress y 4 Todo**. Fabiana mantiene **11 de sus
-13 tareas cerradas**; solo #10 y #27 continúan abiertas:
+Elena completó #12, #16 y #19 el 11/12 (PR #35). Quedan sus tareas #20 (importancias e
+informe final), #22 (cierre y PR a main), #24 (validación cruzada) y #25 (Docker).
+#20 puede reutilizar `final_evaluation.json`: no hace falta volver a evaluar test.
 
-| Tarea | Trabajo que falta | Dependencia actual |
-| --- | --- | --- |
-| #10 · Sobreajuste | Medir e interpretar train–test; curvas y arquitectura ya entregadas | Evaluación final con Elena en #20; #12 ya no está pendiente |
-| #27 · Render | Conectar la cuenta, alojar el paquete, desplegar y verificar una URL | Acceso al servicio Render; ZIP y configuración ya preparados |
-
-Las cuatro tareas Todo son de Elena: #20 (informe final), #22 (cierre y PR a main),
-#24 (validación cruzada) y #25 (Docker). La revisión de estado no consume el test
-reservado ni cambia la selección del modelo.
+La evaluación final se realizó una vez sobre los dos modelos fijados en validación,
+sin modificar selección ni umbrales. El plan quedó en el commit `1f41c55` antes de
+inferir. El código reutiliza las métricas guardadas y bloquea reintentos incompletos.
