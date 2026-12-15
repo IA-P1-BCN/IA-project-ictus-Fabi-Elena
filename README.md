@@ -106,9 +106,10 @@ recall **0,780** y AUC **0,841**; su brecha train–test es de **3,21 puntos de 
 y **2,39 de AUC**, sin superar la alerta de 5 puntos.
 
 Métricas, matrices e interpretación de #10: [docs/GENERALIZACION.md](docs/GENERALIZACION.md).
+Informe final e importancias: [docs/INFORME.md](docs/INFORME.md).
 El test ya se evaluó una sola vez: no se vuelven a elegir modelos, entrenar ni ajustar
 umbrales a partir de estos resultados. `python -m src.final_evaluation` reutiliza el
-JSON guardado sin inferir de nuevo. Las importancias y el informe conjunto siguen en #20.
+JSON guardado sin inferir de nuevo.
 
 ## API local
 
@@ -166,21 +167,22 @@ pytest -q
 
 Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persistencia,
 contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
-La suite completa pasó el 15/12: **57 tests passed**. Los tests automatizados usan
+La suite completa pasó el 15/12: **59 tests passed**. Los tests automatizados usan
 datos sintéticos y no vuelven a consultar el conjunto de test real.
 
-Estado de la entrega del **15/12/2026**: **22 tareas cerradas, 1 en curso y 4 pendientes**.
-Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye ahora la diferencia
-train–test medida e interpretada; las curvas y EarlyStopping ya estaban entregados.
+Estado de la entrega del **15/12/2026**: **23 tareas cerradas, 1 en curso y 3 pendientes**.
+Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye la diferencia train–test
+medida e interpretada; las curvas y EarlyStopping ya estaban entregados.
 
 La única tarea de Fabiana pendiente es **#27, despliegue en Render**. El modelo está
 publicado en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/releases/tag/model-v0.1.0)
 y en `deploy/`; el Blueprint ya fija paquete y SHA-256. Falta conectar la cuenta,
 crear el servicio y comprobar `/health` y `/predict` en una URL pública.
 
-Las tareas de Elena siguen abiertas: importancias e informe final (#20), cierre y
-PR `dev` → `main` (#22), validación cruzada (#24) y Docker (#25). #20 puede reutilizar
-las métricas finales registradas sin volver a consultar el test.
+Las tareas de Elena pendientes son: cierre y PR `dev` → `main` (#22), validación
+cruzada (#24) y Docker (#25). El informe final y las importancias ya están en
+[docs/INFORME.md](docs/INFORME.md); #22 debe reutilizar las métricas finales
+registradas sin volver a consultar el test.
 Render se marcará completado cuando se verifiquen sus endpoints remotos.
 
 ## Organización
@@ -190,9 +192,11 @@ Render se marcará completado cuando se verifiquen sus endpoints remotos.
 | `src/eda.py` | EDA e informe reproducible |
 | `src/keras_model.py`, `src/experiments.py` | Redes, búsqueda y selección |
 | `src/tracking.py`, `src/inference.py` | MLflow y paquete de inferencia |
+| `src/importance.py` | Importancias por permutación del modelo seleccionado |
+| `src/final_evaluation.py` | Evaluación única en test con plan fijado |
 | `api/` | Contrato, carga, endpoints y SQLite |
 | `demo/app.py` | Streamlit |
-| `docs/` | EDA, experimentos, demo y despliegue |
+| `docs/` | EDA, experimentos, comparación, generalización, informe, demo y despliegue |
 | `tests/` | Pruebas automáticas con datos sintéticos |
 
 [Roadmap y reparto original](docs/ROADMAP.md). Ramas `feat/…`, `fix/…` o `docs/…` → PR

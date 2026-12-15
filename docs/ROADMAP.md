@@ -82,13 +82,13 @@ Project y una persona responsable.
 
 ## Estado del tablero · 15/12/2026
 
-**22 Done, 1 In Progress y 4 Todo**. Fabiana: **12 de 13 tareas completadas**;
+**23 Done, 1 In Progress y 3 Todo**. Fabiana: **12 de 13 tareas completadas**;
 única pendiente #27 (Render). La conexión no está disponible en esta sesión y el
 acceso al navegador tampoco funciona.
 
-Elena completó #12, #16 y #19 el 11/12 (PR #35). Quedan sus tareas #20 (importancias e
-informe final), #22 (cierre y PR a main), #24 (validación cruzada) y #25 (Docker).
-#20 puede reutilizar `final_evaluation.json`: no hace falta volver a evaluar test.
+Elena completó #12, #16, #19 y #20. Quedan sus tareas #22 (cierre y PR a main), #24
+(validación cruzada) y #25 (Docker). El informe final e importancias están en
+[INFORME.md](INFORME.md); #22 reutiliza `final_evaluation.json` sin volver a evaluar test.
 
 La evaluación final se realizó una vez sobre los dos modelos fijados en validación,
 sin modificar selección ni umbrales. El plan quedó en el commit `1f41c55` antes de
