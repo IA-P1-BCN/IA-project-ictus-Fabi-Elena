@@ -7,10 +7,26 @@ import sqlite3
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from api.schemas import DEMO_PATIENT
 from scripts.install_bundle import install_bundle
 from scripts.package_model import package_model
 from src.inference import BundlePredictor
 from test_serving import bundle
+
+
+def test_release_matches_frozen_model_and_serves_demo_profile(tmp_path):
+    root = Path(__file__).parents[1]
+    plan = json.loads((root / "docs/final_evaluation_plan.json").read_text())
+    selected = plan["selected_before_test"]
+    expected = plan["models"][selected]
+    digest = (root / "deploy/model-bundle.sha256").read_text().split()[0]
+    install_bundle((root / "deploy/model-bundle.zip").read_bytes(), digest, tmp_path)
+    predictor = BundlePredictor(tmp_path)
+    result = predictor.predict_record(DEMO_PATIENT)
+    assert result["model"] == selected
+    assert result["model_version"] == expected["config_sha256"][:16]
+    assert result["threshold"] == expected["threshold"]
+    assert result["prediction"] == int(result["probability"] >= expected["threshold"])
 
 
 def test_streamlit_submit_and_missing_bmi(bundle, tmp_path, monkeypatch):

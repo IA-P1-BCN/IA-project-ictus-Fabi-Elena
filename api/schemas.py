@@ -6,9 +6,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 Binary = Annotated[int, Field(strict=True, ge=0, le=1)]
 
+DEMO_PATIENT = {"gender": "Female", "age": 65.0, "hypertension": 1, "heart_disease": 0,
+                "ever_married": "Yes", "work_type": "Private", "Residence_type": "Urban",
+                "avg_glucose_level": 140.0, "bmi": 28.0, "smoking_status": "never smoked"}
+
 
 class PatientInput(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False,
+                              json_schema_extra={"examples": [DEMO_PATIENT]})
 
     gender: Literal["Female", "Male", "Other"]
     age: float = Field(ge=0, le=120)
@@ -28,8 +33,3 @@ class PredictionOutput(BaseModel):
     threshold: float = Field(ge=0, le=1)
     model: str
     model_version: str
-
-
-DEMO_PATIENT = {"gender": "Female", "age": 65.0, "hypertension": 1, "heart_disease": 0,
-                "ever_married": "Yes", "work_type": "Private", "Residence_type": "Urban",
-                "avg_glucose_level": 140.0, "bmi": 28.0, "smoking_status": "never smoked"}

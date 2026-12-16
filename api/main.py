@@ -7,7 +7,9 @@ from pathlib import Path
 import sqlite3
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, RedirectResponse
 
 from api.schemas import PatientInput, PredictionOutput
 from api.service import predict_patient
@@ -33,14 +35,29 @@ def create_app(model_dir: Path | None = None, database_path: str | None = None):
                   description="Clasificación histórica para una demo con datos ficticios. No es diagnóstico ni riesgo futuro.",
                   lifespan=lifespan)
 
-    @app.get("/health")
+    @app.exception_handler(RequestValidationError)
+    async def invalid_input(request: Request, exc: RequestValidationError):
+        # No devolver el perfil ni intentar serializar valores como NaN o infinito.
+        details = [{key: error[key] for key in ("loc", "msg", "type")} for error in exc.errors()]
+        return JSONResponse(status_code=422, content={"detail": details})
+
+    @app.get("/", include_in_schema=False)
+    def index():
+        return RedirectResponse(url="/docs")
+
+    @app.get("/health", summary="Comprobar el modelo cargado")
     def health():
         if app.state.predictor is None:
-            raise HTTPException(503, "Modelo no disponible. Ejecuta python -m src.experiments antes de iniciar la API.")
+            raise HTTPException(503, "Modelo no disponible. Instala el paquete de deploy/ según el README y reinicia la API.")
         return {"status": "ok", "model": app.state.predictor.config["name"]}
 
-    @app.post("/predict", response_model=PredictionOutput)
+    @app.post("/predict", response_model=PredictionOutput, summary="Clasificar un perfil ficticio")
     def predict(patient: PatientInput):
+        """Prueba el ejemplo con Try it out y Execute. Usa solo datos ficticios.
+
+        La clase es 1 cuando la puntuación alcanza el umbral. El campo
+        `probability` es la puntuación del modelo para la clase 1, sin calibración clínica.
+        """
         if app.state.predictor is None:
             raise HTTPException(503, "Modelo no disponible.")
         try:

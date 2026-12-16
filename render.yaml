@@ -5,7 +5,7 @@ services:
     plan: free
     region: frankfurt
     repo: https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena
-    branch: dev
+    branch: main
     autoDeployTrigger: "off"
     buildCommand: pip install -r requirements-api.txt && python scripts/install_bundle.py --archive deploy/model-bundle.zip
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT

@@ -1,8 +1,8 @@
 # Render · tarea #27
 
-**15/12/2026: paquete publicado y Blueprint preparado; servicio remoto pendiente de
-conexión.** El plugin Render no está conectado y el acceso al navegador de esta sesión
-no está disponible. No hay una URL pública verificada; #27 sigue abierta.
+El [Blueprint](../render.yaml) despliega la rama de entrega `main`. El estado de la
+[tarea #27](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/issues/27)
+depende de la comprobación de los endpoints públicos.
 
 ## Artefacto listo
 
@@ -10,8 +10,7 @@ no está disponible. No hay una URL pública verificada; #27 sigue abierta.
 `model-bundle.zip` y `model-bundle.sha256`. GitHub confirma el SHA-256 del asset:
 `b7019bb3ef70768bda842488c73b9e33f29f6061e1d3f1bb644cafe7e7282c73`.
 
-El repositorio es privado, así que una URL de release no es accesible sin autenticar.
-Para evitar una credencial adicional, el mismo paquete de **3.350 bytes** está en
+Para que el despliegue no dependa del acceso a la release, el mismo paquete de **3.350 bytes** está en
 [deploy/](../deploy/). Contiene solo modelo, preprocesado y manifiesto, sin CSV,
 base de predicciones ni credenciales. Render lo obtiene al clonar el repo autorizado.
 
@@ -42,10 +41,10 @@ en el build; incluye modelo y preprocesado, no dataset ni credenciales, ejecuta 
 usuario no root y trae healthcheck. `curl http://127.0.0.1:8000/health` debe devolver
 `logistic_balanced`. El volumen conserva `data/predictions.sqlite` entre ejecuciones.
 
-## Paso externo pendiente
+## Despliegue y verificación
 
-1. Conectar Render y autorizar acceso a este repositorio privado.
-2. Crear un Blueprint con `render.yaml` de la rama `dev`, servicio `ictus-fabi-elena`.
+1. Conectar Render y seleccionar el repositorio del proyecto.
+2. Crear un Blueprint con `render.yaml` de la rama `main`, servicio `ictus-fabi-elena`.
    La plantilla selecciona plan gratuito, región Frankfurt y despliegue automático
    desactivado. Comprobar la disponibilidad del plan al crear; no elegir uno de pago.
 3. Desplegar. Todas las variables están declaradas; `PREDICTIONS_DB` vacío desactiva

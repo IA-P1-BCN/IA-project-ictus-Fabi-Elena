@@ -86,20 +86,20 @@ interpretación.
 | `gender` | −0,0020 | 0,0019 |
 | `smoking_status` | −0,0021 | 0,0047 |
 
-`age` domina el rendimiento del modelo. Las importancias negativas o casi nulas son
-ruido de la permutación (su desviación es mayor que la media): una vez fijada la edad,
-el resto de variables aporta poco en esta muestra. Es coherente con el EDA de
-[eda.md](eda.md).
+Al permutar `age`, el AUC cae 0,3805 de media. La caída es mucho menor para el
+resto de variables. Un valor negativo indica que el AUC aumentó al barajar esa
+variable en esta muestra. Estas diferencias pequeñas pueden deberse al azar o a
+la información que comparten varias variables. La importancia mide cuánto usa el
+modelo cada variable y no permite inferir causalidad. Véase el [EDA](eda.md).
 
 ## Estabilidad en validación cruzada
 
 La [validación cruzada 5-fold](VALIDACION_CRUZADA.md) sobre el split de entrenamiento
 (3.066 filas) da para `logistic_balanced` un AUC medio de **0,838 ± 0,037** y un
 recall medio de **0,765 ± 0,118**; el baseline sin tratar mantiene recall 0 y AUC
-0,840 ± 0,035. El AUC coincide con validación y test; el recall medio es algo inferior
-al de validación (0,820) y al de test (0,800), porque el umbral 0,52 se eligió en
-validación y cada fold tiene pocos positivos. Refuerza la estabilidad del modelo y su
-límite de precisión.
+0,840 ± 0,035. El AUC medio es similar al de validación y test. El recall varía
+entre 0,567 y 0,867 en los cinco folds, con 29 o 30 positivos por fold. El recall
+de validación (0,820) puede ser optimista porque ahí se eligió el umbral.
 
 ## Límites
 
@@ -112,9 +112,15 @@ límite de precisión.
 
 ## Reproducción
 
+Desde la raíz, con el entorno del README activado, el primer comando funciona sin
+CSV. Para las importancias hay que descargar el dataset y generar los artefactos
+de la regresión balanceada en `modelos/desbalance/`.
+
 ```bash
-python -m src.final_evaluation   # reutiliza final_evaluation.json; no vuelve a evaluar test
-python -m src.importance         # calcula importancias sobre validación
+python -m src.final_evaluation   # reutiliza final_evaluation.json
+python scripts/download_data.py  # si falta data/stroke.csv
+python -m src.desbalance
+python -m src.importance         # permutaciones en validación
 ```
 
 - `python -m src.final_evaluation` solo regenera el informe si el JSON ya existe; un

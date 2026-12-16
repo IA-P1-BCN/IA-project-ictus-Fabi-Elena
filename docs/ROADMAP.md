@@ -55,7 +55,7 @@ Project y una persona responsable.
 
 | Tarea | Nivel | Responsable |
 | --- | --- | --- |
-| Optuna/KerasTuner registrado en MLflow | Medio | Fabiana |
+| Búsqueda propia de hiperparámetros registrada en MLflow | Medio | Fabiana |
 | Validación cruzada del baseline | Medio | Elena |
 | Dockerizar la API | Avanzado | Elena |
 | Guardar inputs y predicciones en base de datos | Avanzado | Fabiana |
@@ -77,14 +77,13 @@ Project y una persona responsable.
 - Servicio y demo (#17, #18, #26): paquete validado, Pydantic, API, Streamlit y SQLite.
 - Documentación (#21): instalación, reproducción, límites, resultados finales y demo.
 - #27: modelo publicado en release y paquete de 3,35 KB incluido en `deploy/` con
-  SHA-256. Blueprint preparado para el repo privado. Falta conectar Render y
+  SHA-256. Blueprint preparado para desplegar desde `main`. Falta conectar Render y
   verificar los endpoints públicos; no se declara desplegado.
 
 ## Estado del tablero · 15/12/2026
 
 **26 Done, 1 In Progress y 0 Todo**. Fabiana: **12 de 13 tareas completadas**;
-única pendiente #27 (Render). La conexión no está disponible en esta sesión y el
-acceso al navegador tampoco funciona.
+única pendiente #27 (Render). Ver [estado del despliegue](DEPLOY.md).
 
 Elena completó #12, #16, #19, #20, #22, #24 y #25. Todas sus tareas están cerradas. El
 informe final e importancias están en [INFORME.md](INFORME.md); la validación cruzada

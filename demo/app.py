@@ -35,7 +35,7 @@ if not model_dir.is_absolute():
 try:
     predictor = load_predictor(str(model_dir), (model_dir / "config.json").stat().st_mtime_ns)
 except (ModelLoadError, OSError):
-    st.error("El modelo de la demo todavía no está preparado. Sigue el apartado de entrenamiento del README.")
+    st.error("Modelo no disponible. Instala el paquete de deploy/ según el README y recarga la demo.")
     st.stop()
 
 database_setting = os.getenv("PREDICTIONS_DB", "data/predictions.sqlite")
@@ -72,8 +72,9 @@ if submitted:
         result = predict_patient(predictor, patient, database)
         st.subheader("Resultado del modelo")
         st.write("Clase 1 · ictus registrado" if result.prediction else "Clase 0 · sin ictus registrado")
-        st.metric("Probabilidad estimada de la clase 1", f"{result.probability:.1%}")
-        st.caption(f"Umbral de clasificación: {result.threshold:.2f}. Esta puntuación no es una probabilidad clínica calibrada ni riesgo futuro.")
+        st.metric("Puntuación del modelo para la clase 1", f"{result.probability:.1%}")
+        st.caption(f"Umbral de clasificación del {result.threshold:.1%} · Modelo {result.model} · Versión {result.model_version}")
+        st.caption("La puntuación no es una probabilidad clínica calibrada ni una estimación del riesgo futuro.")
     except ValidationError as exc:
         st.error(f"Revisa los datos del formulario: {exc}")
     except (sqlite3.Error, OSError):

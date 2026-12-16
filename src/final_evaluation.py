@@ -100,7 +100,7 @@ def render_report(result: dict, path: Path):
               "Un bloqueo creado antes de la inferencia impide reintentar silenciosamente una ejecución incompleta. "
               "No borrar el registro para ajustar decisiones después de ver test.", "",
               "La tarea #10 queda respaldada por estas métricas, las curvas y EarlyStopping ya registrados. "
-              "Elena puede reutilizar los resultados para #20; siguen pendientes sus importancias y el informe final conjunto.", ""]
+              "Las importancias y el informe final conjunto están en [INFORME.md](INFORME.md).", ""]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
 
