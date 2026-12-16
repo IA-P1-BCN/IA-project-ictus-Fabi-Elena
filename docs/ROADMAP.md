@@ -1,8 +1,9 @@
 # Roadmap · Ictus con redes neuronales y MLOps
 
-Plan por hitos del enunciado. El nivel esencial es la entrega; los niveles medio y
-avanzado se abordan después. Cada tarea tiene criterios de aceptación en el GitHub
-Project y una persona responsable.
+Este plan reúne los cinco hitos y las ampliaciones de nivel medio y avanzado.
+Las [27 tareas cerradas](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/issues?q=is%3Aissue%20is%3Aclosed)
+muestran los criterios de aceptación y responsables de cada tarea. El equipo
+también dispone del [tablero interno](https://github.com/orgs/IA-P1-BCN/projects/84).
 
 ## Hito 1 · Repositorio, EDA y baseline
 

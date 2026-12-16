@@ -19,7 +19,7 @@ validación. La mejor red Keras igualó el recall en validación, con una precis
 ligeramente menor.
 
 [Informe final](docs/INFORME.md) · [Comparación de los siete modelos](docs/COMPARACION.md) ·
-[Demo de cinco minutos](docs/DEMO.md) · [Tablero](https://github.com/orgs/IA-P1-BCN/projects/84)
+[Demo de cinco minutos](docs/DEMO.md) · [27 tareas completadas](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/issues?q=is%3Aissue%20is%3Aclosed)
 
 ## Instalación y demo sin entrenamiento
 
