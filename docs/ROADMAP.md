@@ -76,7 +76,7 @@ Project y una persona responsable.
 - MLflow y búsqueda (#13, #14, #23): siete runs, parámetros, métricas y artefactos pyfunc.
 - Servicio y demo (#17, #18, #26): paquete validado, Pydantic, API, Streamlit y SQLite.
 - Documentación (#21): instalación, reproducción, límites, resultados finales y demo.
-- #27: [API pública en Render](https://ictus-fabi-elena.onrender.com/docs) con el
+- #27: [API pública en Render](https://ictus-fabi-elena-dj7o.onrender.com/docs) con el
   paquete de inferencia verificado por SHA-256. El [registro del despliegue](DEPLOY.md)
   recoge las pruebas sobre la URL pública.
 
