@@ -6,8 +6,8 @@ Prototipo educativo que clasifica registros históricos según el target `stroke
 El dataset no contiene seguimiento prospectivo: la salida **no es diagnóstico,
 riesgo futuro ni una probabilidad clínica calibrada**. La demo usa perfiles ficticios.
 
-**[Probar la API pública](https://ictus-fabi-elena.onrender.com/docs)** ·
-[Estado del servicio](https://ictus-fabi-elena.onrender.com/health)
+**[Probar la API pública](https://ictus-fabi-elena-dj7o.onrender.com/docs)** ·
+[Estado del servicio](https://ictus-fabi-elena-dj7o.onrender.com/health)
 
 En Swagger, abre **POST /predict → Try it out → Execute**. El ejemplo ficticio
 ya está preparado. Si el servicio gratuito está inactivo, el primer acceso puede
