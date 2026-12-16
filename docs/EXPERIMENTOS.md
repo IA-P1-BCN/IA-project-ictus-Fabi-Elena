@@ -2,7 +2,7 @@
 
 Lote `20261210T135246Z`; dataset SHA-256 `644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420`.
 
-Dos baselines y cinco redes usan el mismo split estratificado 60/20/20 y semilla 42. Preprocesado y pesos de clase se ajustan solo en train. Test no se ha evaluado.
+Dos baselines y cinco redes usan el mismo split estratificado 60/20/20 y semilla 42. Preprocesado y pesos de clase se ajustan solo en train. Esta búsqueda no utiliza el test.
 
 La búsqueda propia modifica capas, Dropout y learning rate. Cada prueba registra parámetros, métricas homogéneas, curvas y un modelo MLflow pyfunc con preprocesado y umbral incluidos.
 
@@ -35,11 +35,13 @@ Una brecha superior a 5 puntos alerta sobre generalización. La selección de ar
 ## Reproducción y evidencias
 
 ```bash
-python -m src.experiments
+python -m src.experiments --output modelos/replica/experiments --report modelos/replica/docs
 mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 ```
 
-El resumen agregado y los IDs están en [experiments.json](experiments.json). Los runs/artefactos locales de MLflow no se versionan; se regeneran con el comando. `modelos/selected/` es el candidato para API y demo, no un modelo clínicamente validado.
+El resumen agregado y los IDs originales están en [experiments.json](experiments.json).
+El comando crea nuevos runs de MLflow y guarda la réplica en `modelos/replica/` para
+conservar los informes originales y el paquete de la demo en `modelos/selected/`.
 
 Fuentes técnicas: [EarlyStopping](https://keras.io/api/callbacks/early_stopping/) y [MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/).
 

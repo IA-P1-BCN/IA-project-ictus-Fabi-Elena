@@ -6,29 +6,41 @@ Prototipo educativo que clasifica registros históricos según el target `stroke
 El dataset no contiene seguimiento prospectivo: la salida **no es diagnóstico,
 riesgo futuro ni una probabilidad clínica calibrada**. La demo usa perfiles ficticios.
 
-El [tablero de trabajo](https://github.com/orgs/IA-P1-BCN/projects/84) contiene tareas,
-responsables y criterios de aceptación. Entrega final integrada en `main` mediante la
-[PR #40](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/40).
+**Resultado principal.** En test, la regresión logística balanceada identificó
+40 de 50 positivos y generó 230 falsos positivos. El umbral 0,52 se fijó en
+validación. La mejor red Keras igualó el recall en validación, con una precisión
+ligeramente menor.
 
-## Instalación
+[Informe final](docs/INFORME.md) · [Comparación de los siete modelos](docs/COMPARACION.md) ·
+[Demo de cinco minutos](docs/DEMO.md) · [Tablero](https://github.com/orgs/IA-P1-BCN/projects/84)
 
-Entorno verificado: Python **3.12**, TensorFlow 2.22, Keras 3 y MLflow 3. Las versiones
-del experimento están en [docs/experiments.json](docs/experiments.json).
+## Instalación y demo sin entrenamiento
+
+La entrega está en `main`. El paquete incluido permite probar la API y Streamlit
+sin descargar datos ni entrenar. Para ejecutar solo la API también puedes usar
+[Docker](#docker).
 
 ```bash
 git clone https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena.git
 cd IA-project-ictus-Fabi-Elena
-git switch dev
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.lock.txt
+python -m pip install -r requirements.lock.txt
 cp .env.example .env
+python scripts/install_bundle.py --archive deploy/model-bundle.zip --sha256 b7019bb3ef70768bda842488c73b9e33f29f6061e1d3f1bb644cafe7e7282c73
+uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Si usas `uv`: `uv venv --python 3.12 .venv` y
+Abre [Swagger](http://127.0.0.1:8000/docs), despliega **POST /predict** y pulsa
+**Try it out → Execute**. Con el perfil ficticio de ejemplo, el paquete devuelve
+clase **1**, puntuación **0,7303** y versión `85c90a55270fc389`. Para probar la
+[demo visual](#demo-y-persistencia), abre otra terminal y activa el mismo entorno.
+
+Usamos Python **3.12**, TensorFlow 2.22, Keras 3 y MLflow 3. Con `uv`, crea el
+entorno con `uv venv --python 3.12 .venv` e instala las dependencias con
 `uv pip install --python .venv/bin/python -r requirements.lock.txt`.
-`requirements.txt` describe dependencias directas; el lock fija su resolución.
+`requirements.txt` recoge las dependencias directas y el lock fija las versiones.
 
 ## Datos y EDA
 
@@ -47,12 +59,12 @@ Diccionario, nulos, gráficos y decisiones: [docs/eda.md](docs/eda.md).
 Las relaciones se exploran solo en train. CSV, caché, modelos, base de datos de
 predicciones y runs de MLflow **no se suben a Git**; los informes contienen agregados.
 La única excepción es el paquete de inferencia seleccionado de 3,35 KB en `deploy/`,
-versionado con SHA-256 para desplegar desde este repositorio privado sin otra credencial.
+versionado con SHA-256 para desplegar desde el repositorio sin descargar otros archivos.
 
 ## Entrenamiento, búsqueda y MLflow
 
 ```bash
-python -m src.experiments
+python -m src.experiments --output modelos/replica/experiments --report modelos/replica/docs
 mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 ```
 
@@ -74,9 +86,10 @@ la opción de #23. La UI está en <http://127.0.0.1:5000>.
 Resultados reales y curvas: [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 Comparación baseline vs Keras revisada: [docs/COMPARACION.md](docs/COMPARACION.md).
 Resumen con versiones, IDs de runs y métricas: [docs/experiments.json](docs/experiments.json).
-Modelo candidato para servir: `modelos/selected/` (`config.json`, modelo y preprocesado).
-Los artefactos de entrenamiento se regeneran. Para servir el modelo seleccionado sin
-reentrenar, instala el paquete verificado de `deploy/` según [DEPLOY.md](docs/DEPLOY.md).
+El comando anterior guarda los nuevos informes en `modelos/replica/docs/` y el modelo
+de la réplica en `modelos/replica/selected/`. Así se conservan los resultados de la
+entrega y el paquete instalado en `modelos/selected/`. La ejecución sin estos
+argumentos sobrescribe los informes de validación y el modelo local de la demo.
 
 Para reproducir por separado el trabajo previo de Elena:
 
@@ -121,15 +134,15 @@ positivos), con el preprocesado ajustado dentro de cada fold y sin usar test:
 | `logistic_baseline` (umbral 0,50) | 0,000 ± 0,000 | 0,000 ± 0,000 | 0,000 ± 0,000 | 0,840 ± 0,035 | 0,951 ± 0,001 |
 | `logistic_balanced` (umbral 0,52) | 0,765 ± 0,118 | 0,136 ± 0,019 | 0,230 ± 0,032 | 0,838 ± 0,037 | 0,752 ± 0,016 |
 
-El AUC medio coincide con la validación simple (0,838 frente a 0,837); el recall y el
-F1 medios del modelo balanceado son algo menores (0,765 frente a 0,820; 0,230 frente a
-0,255) porque el umbral se eligió en validación. Detalle en
+El AUC medio se aproxima al de validación (0,838 frente a 0,837). El recall medio
+es menor (0,765 frente a 0,820) y varía entre 0,567 y 0,867. Cada fold contiene
+solo 29 o 30 positivos. Consulta el diseño en
 [docs/VALIDACION_CRUZADA.md](docs/VALIDACION_CRUZADA.md); resultados:
 [docs/cross_validation.json](docs/cross_validation.json).
 
 ## API local
 
-Después de entrenar o instalar el paquete de `deploy/`:
+Con el paquete de `deploy/` instalado y el entorno activado, inicia la API con
 
 ```bash
 uvicorn api.main:app --host 127.0.0.1 --port 8000
@@ -159,15 +172,14 @@ locales, credenciales ni MLflow. Se ejecuta como usuario no root y define un hea
 
 ```bash
 docker build -t ictus-api:local .
-docker run --rm -p 8000:8000 ictus-api:local
-# Persistir las predicciones en un volumen:
-docker run --rm -p 8000:8000 -v ictus_predictions:/app/data ictus-api:local
+docker run --rm -p 127.0.0.1:8000:8000 ictus-api:local
+# O bien, para conservar las predicciones entre ejecuciones
+docker run --rm -p 127.0.0.1:8000:8000 -v ictus_predictions:/app/data ictus-api:local
 ```
 
 `GET /health`, `POST /predict` y `/docs` funcionan igual que en local.
 `PREDICTIONS_DB=` desactiva SQLite; `MODEL_DIR` permite apuntar a otro bundle dentro
-del contenedor. El modelo y el preprocesado se instalan en la imagen; no se entrena ni
-describe el dataset al arrancar.
+del contenedor. La imagen incluye el modelo y el preprocesado. El arranque no requiere el dataset.
 
 ## Demo y persistencia
 
@@ -193,34 +205,21 @@ python -c 'import sqlite3; c=sqlite3.connect("data/predictions.sqlite"); print(c
 Guion de presentación: [docs/DEMO.md](docs/DEMO.md).
 Paquete publicado, configuración de Render y conexión pendiente: [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Verificación y límites pendientes
+## Verificación de la entrega
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
-Las pruebas usan datos sintéticos, entrenan una red pequeña y comprueban persistencia,
-contrato HTTP, imputación e igualdad de predicciones antes y después de guardar/cargar.
-La suite completa tiene ahora **61 tests passed**. Los tests automatizados usan datos
-sintéticos y no vuelven a consultar el conjunto de test real. La verificación de #22 en
-clon limpio se hizo con 59 tests antes de añadir la validación cruzada (#24).
+La suite cubre preprocesado, entrenamiento de una red pequeña, selección, persistencia,
+contrato HTTP y demo. Usa datos sintéticos y comprueba el paquete distribuido con un
+perfil ficticio. No repite la evaluación del test real.
 
-Estado de la entrega del **15/12/2026**: **26 tareas cerradas, 1 en curso y 0 pendientes**.
-Fabiana tiene **12 de sus 13 tareas completadas**. #10 incluye la diferencia train–test
-medida e interpretada; las curvas y EarlyStopping ya estaban entregados. La #22 se
-verificó en un clon limpio con Python 3.12: 59 tests, API y demo funcionando, sin
-datos ni credenciales versionados.
-
-La única tarea de Fabiana pendiente es **#27, despliegue en Render**. El modelo está
-publicado en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/releases/tag/model-v0.1.0)
-y en `deploy/`; el Blueprint ya fija paquete y SHA-256. Falta conectar la cuenta,
-crear el servicio y comprobar `/health` y `/predict` en una URL pública.
-
-Todas las tareas de Elena están completadas, incluidas la validación cruzada (#24) y la
-API dockerizada (#25). La entrega final y el informe con importancias están integrados;
-el informe reutiliza las métricas finales registradas sin volver a consultar el test.
-La única tarea abierta es **#27 Render** (Fabiana); se marcará completada cuando se
-verifiquen sus endpoints remotos.
+La [PR #40](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/40) integró
+la entrega en `main`. Las PR [#42](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/42)
+y [#44](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/44) añadieron
+validación cruzada y Docker. El estado de la publicación de la API se recoge en
+[Despliegue](docs/DEPLOY.md).
 
 ## Organización
 
@@ -239,5 +238,4 @@ verifiquen sus endpoints remotos.
 | `tests/` | Pruebas automáticas con datos sintéticos |
 
 [Roadmap y reparto original](docs/ROADMAP.md). Ramas `feat/…`, `fix/…` o `docs/…` → PR
-a `dev`. Commits en español. Las tareas se cierran cuando sus criterios se verifican;
-los pasos de cierre conjunto o verificación del servicio externo permanecen abiertos.
+a `dev` y PR de entrega de `dev` a `main`. Commits en español.

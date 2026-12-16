@@ -2,7 +2,7 @@
 
 ## Estrategias comparadas
 
-Todas se evalúan en **validación**; el test sigue reservado.
+Comparamos las estrategias en **validación**. El test se reservó para la [evaluación final](GENERALIZACION.md).
 
 1. **Sin tratar:** regresión logística con `class_weight=None` y umbral 0,5.
 2. **Balanceado:** `class_weight="balanced"`, umbral 0,5.
@@ -31,8 +31,7 @@ Justificación:
   precisión** (0,151). El umbral de máximo F1 baja el recall a 0,76 sin una mejora
   relevante de precisión.
 - La precisión sigue siendo baja (~15 %): el modelo genera bastantes falsos positivos.
-  Es una limitación del dataset y se explicará en el informe; el objetivo es no dejar
-  pasar ictus.
+  El [informe final](INFORME.md) cuantifica este coste en la matriz de confusión.
 - El umbral se elige **solo con validación**; el test no se usa para esta decisión.
 
 ## Artefactos

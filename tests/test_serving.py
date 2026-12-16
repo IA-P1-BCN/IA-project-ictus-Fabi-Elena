@@ -91,6 +91,27 @@ def test_unavailable_model_returns_503(tmp_path):
         assert client.post("/predict", json=DEMO_PATIENT).status_code == 503
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), -float("inf"), -1])
+def test_http_rejects_invalid_age_without_echoing_input(bundle, tmp_path, value):
+    database = tmp_path / "requests.sqlite"
+    with TestClient(create_app(bundle[0], str(database))) as client:
+        response = client.post("/predict", content=json.dumps({**DEMO_PATIENT, "age": value}),
+                               headers={"Content-Type": "application/json"})
+        assert response.status_code == 422
+        error = response.json()["detail"][0]
+        assert error["loc"] == ["body", "age"]
+        assert "input" not in error
+    assert not database.exists()
+
+
+def test_root_opens_docs_with_a_valid_example(bundle):
+    with TestClient(create_app(bundle[0], "")) as client:
+        response = client.get("/")
+        assert response.status_code == 200 and response.url.path == "/docs"
+        schema = client.get("/openapi.json").json()["components"]["schemas"]["PatientInput"]
+        assert client.post("/predict", json=schema["examples"][0]).status_code == 200
+
+
 def test_persistence_can_be_disabled(bundle, tmp_path):
     path, _, _ = bundle
     with TestClient(create_app(path, "")) as client:
