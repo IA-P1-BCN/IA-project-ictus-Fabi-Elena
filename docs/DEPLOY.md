@@ -1,7 +1,7 @@
 # Render · tarea #27
 
-**[Abrir la API en Swagger](https://ictus-fabi-elena.onrender.com/docs)** ·
-[Comprobar el servicio](https://ictus-fabi-elena.onrender.com/health)
+**[Abrir la API en Swagger](https://ictus-fabi-elena-dj7o.onrender.com/docs)** ·
+[Comprobar el servicio](https://ictus-fabi-elena-dj7o.onrender.com/health)
 
 Publicación verificada el **16/12/2026** en el servicio `ictus-fabi-elena`, plan
 gratuito, región Frankfurt. El [Blueprint](../render.yaml) desplegó la rama
@@ -10,7 +10,7 @@ de la PR #46. Tras un periodo de inactividad, el primer acceso puede tardar un m
 
 ## Verificación pública
 
-Comprobaciones sin autenticación en <https://ictus-fabi-elena.onrender.com>.
+Comprobaciones sin autenticación en <https://ictus-fabi-elena-dj7o.onrender.com>.
 En Swagger, abre **POST /predict → Try it out → Execute** para repetir la
 prueba con el perfil ficticio del [README](../README.md#api-local).
 
