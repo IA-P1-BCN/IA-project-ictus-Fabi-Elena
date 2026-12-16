@@ -68,7 +68,7 @@ Project y una persona responsable.
 - El test se mira una sola vez, después de elegir modelo y umbral con validación.
 - Las métricas se calculan siempre con las mismas definiciones y se registran en MLflow.
 
-## Entrega de Fabiana · 15/12/2026
+## Entrega de Fabiana · 16/12/2026
 
 - Datos y EDA (#3–#5): descarga validada, diccionario, nulos, gráficos e informe reproducible.
 - Keras y sobreajuste (#9, #10): cinco configuraciones, EarlyStopping, curvas,
@@ -76,20 +76,17 @@ Project y una persona responsable.
 - MLflow y búsqueda (#13, #14, #23): siete runs, parámetros, métricas y artefactos pyfunc.
 - Servicio y demo (#17, #18, #26): paquete validado, Pydantic, API, Streamlit y SQLite.
 - Documentación (#21): instalación, reproducción, límites, resultados finales y demo.
-- #27: modelo publicado en release y paquete de 3,35 KB incluido en `deploy/` con
-  SHA-256. Blueprint preparado para desplegar desde `main`. Falta conectar Render y
-  verificar los endpoints públicos; no se declara desplegado.
+- #27: [API pública en Render](https://ictus-fabi-elena.onrender.com/docs) con el
+  paquete de inferencia verificado por SHA-256. El [registro del despliegue](DEPLOY.md)
+  recoge las pruebas sobre la URL pública.
 
-## Estado del tablero · 15/12/2026
+## Estado de la entrega · 16/12/2026
 
-**26 Done, 1 In Progress y 0 Todo**. Fabiana: **12 de 13 tareas completadas**;
-única pendiente #27 (Render). Ver [estado del despliegue](DEPLOY.md).
-
-Elena completó #12, #16, #19, #20, #22, #24 y #25. Todas sus tareas están cerradas. El
-informe final e importancias están en [INFORME.md](INFORME.md); la validación cruzada
-está en [VALIDACION_CRUZADA.md](VALIDACION_CRUZADA.md); la API dockerizada está en
-`Dockerfile`; la entrega final se integró en `main` mediante la PR #40, verificada en
-un clon limpio con Python 3.12 (59 tests, API y demo) sin volver a evaluar test.
+**27 de 27 tareas verificadas.** Los cinco hitos y las ampliaciones de nivel
+medio y avanzado están completos. La entrega en `main` incluye el [informe con
+importancias](INFORME.md), la [validación cruzada](VALIDACION_CRUZADA.md),
+Docker y la [demo](DEMO.md). Pasaron 67 pruebas en un clon limpio con Python
+3.12.14. El servicio público usa la versión de la PR #46.
 
 La evaluación final se realizó una vez sobre los dos modelos fijados en validación,
 sin modificar selección ni umbrales. El plan quedó en el commit `1f41c55` antes de

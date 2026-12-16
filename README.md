@@ -6,6 +6,13 @@ Prototipo educativo que clasifica registros históricos según el target `stroke
 El dataset no contiene seguimiento prospectivo: la salida **no es diagnóstico,
 riesgo futuro ni una probabilidad clínica calibrada**. La demo usa perfiles ficticios.
 
+**[Probar la API pública](https://ictus-fabi-elena.onrender.com/docs)** ·
+[Estado del servicio](https://ictus-fabi-elena.onrender.com/health)
+
+En Swagger, abre **POST /predict → Try it out → Execute**. El ejemplo ficticio
+ya está preparado. Si el servicio gratuito está inactivo, el primer acceso puede
+tardar un minuto. La API pública tiene desactivado el guardado en SQLite.
+
 **Resultado principal.** En test, la regresión logística balanceada identificó
 40 de 50 positivos y generó 230 falsos positivos. El umbral 0,52 se fijó en
 validación. La mejor red Keras igualó el recall en validación, con una precisión
@@ -203,7 +210,7 @@ python -c 'import sqlite3; c=sqlite3.connect("data/predictions.sqlite"); print(c
 ```
 
 Guion de presentación: [docs/DEMO.md](docs/DEMO.md).
-Paquete publicado, configuración de Render y conexión pendiente: [docs/DEPLOY.md](docs/DEPLOY.md).
+[Configuración y comprobaciones de Render](docs/DEPLOY.md).
 
 ## Verificación de la entrega
 
@@ -211,6 +218,7 @@ Paquete publicado, configuración de Render y conexión pendiente: [docs/DEPLOY.
 python -m pytest -q
 ```
 
+**67 pruebas superadas el 16/12/2026** en local y en un clon limpio con Python 3.12.14.
 La suite cubre preprocesado, entrenamiento de una red pequeña, selección, persistencia,
 contrato HTTP y demo. Usa datos sintéticos y comprueba el paquete distribuido con un
 perfil ficticio. No repite la evaluación del test real.
@@ -218,8 +226,8 @@ perfil ficticio. No repite la evaluación del test real.
 La [PR #40](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/40) integró
 la entrega en `main`. Las PR [#42](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/42)
 y [#44](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/44) añadieron
-validación cruzada y Docker. El estado de la publicación de la API se recoge en
-[Despliegue](docs/DEPLOY.md).
+validación cruzada y Docker. La [PR #46](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/pull/46)
+incorporó la versión [desplegada y verificada en Render](docs/DEPLOY.md).
 
 ## Organización
 

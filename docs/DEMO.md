@@ -1,5 +1,12 @@
 # Guion de demo · 5 minutos
 
+## Acceso directo
+
+Para mostrar la API sin instalar nada, abre [Swagger en Render](https://ictus-fabi-elena.onrender.com/docs)
+y prueba el ejemplo del paso 5. Abre el enlace antes de presentar para dar tiempo
+al arranque del servicio gratuito. La demo de Streamlit y la consulta de SQLite
+se ejecutan en local.
+
 ## Preparación
 
 Desde la raíz del proyecto con el [entorno instalado](../README.md#instalación-y-demo-sin-entrenamiento),
