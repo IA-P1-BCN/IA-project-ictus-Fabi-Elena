@@ -164,7 +164,7 @@ def main(argv=None) -> int:
     print("Comparación inicial en validación")
     print(table.to_string(index=False))
     print(f"\n  guardado en {args.output}")
-    print(f"  test reservado: {len(test_frame)} filas (no evaluado todavía)")
+    print(f"  test reservado: {len(test_frame)} filas (no evaluado por este comando)")
     return 0
 
 

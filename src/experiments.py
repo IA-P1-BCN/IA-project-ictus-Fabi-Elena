@@ -97,7 +97,7 @@ def run_experiments(data=DEFAULT_DATA, output=Path("modelos/experiments"), repor
     write_json(output / "summary.json", summary)
     write_json(report / "experiments.json", summary)
     lines = ["# Experimentos · Keras y MLflow", "", f"Lote `{batch_id}`; dataset SHA-256 `{dataset_hash}`.", "",
-             "Dos baselines y cinco redes usan el mismo split estratificado 60/20/20 y semilla 42. Preprocesado y pesos de clase se ajustan solo en train. Test no se ha evaluado.", "",
+             "Dos baselines y cinco redes usan el mismo split estratificado 60/20/20 y semilla 42. Preprocesado y pesos de clase se ajustan solo en train. Esta búsqueda no utiliza el test.", "",
              "La búsqueda propia modifica capas, Dropout y learning rate. Cada prueba registra parámetros, métricas homogéneas, curvas y un modelo MLflow pyfunc con preprocesado y umbral incluidos.", "",
              "| Modelo | Recall | Precisión | F1 | AUC-ROC | Umbral |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
     lines += [f"| {name} | {m['recall']:.3f} | {m['precision']:.3f} | {m['f1']:.3f} | {m['roc_auc']:.3f} | {m['umbral']:.2f} |" for name, m in results.items()]
@@ -112,7 +112,7 @@ def run_experiments(data=DEFAULT_DATA, output=Path("modelos/experiments"), repor
     lines.insert(lines.index("## Sobreajuste"), architecture + "\n")
     d = details[best_keras]
     lines += [f"Mejor red: {d['epochs_run']} épocas ejecutadas; mejores pesos de la época {d['best_epoch']}. Diferencia train–validación: recall **{d['train_validation_recall_gap'] * 100:.2f} puntos** y AUC-ROC **{d['train_validation_auc_gap'] * 100:.2f} puntos**.", "",
-              "Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación, así que estas métricas son optimistas; no son una estimación final independiente. La diferencia train–test de #10 queda pendiente de la evaluación única del informe #20, tras la revisión de la comparación #12.", "",
+              "Una brecha superior a 5 puntos alerta sobre generalización. La selección de arquitectura y umbral reutiliza validación y puede producir métricas optimistas. La evaluación final del lote de entrega se documenta por separado en `docs/GENERALIZACION.md`.", "",
               "## Reproducción y evidencias", "", "```bash", "python -m src.experiments", "mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000", "```", "",
               "El resumen agregado y los IDs están en [experiments.json](experiments.json). Los runs/artefactos locales de MLflow no se versionan; se regeneran con el comando. `modelos/selected/` es el candidato para API y demo, no un modelo clínicamente validado.", "",
               "Fuentes técnicas: [EarlyStopping](https://keras.io/api/callbacks/early_stopping/) y [MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/).", ""]

@@ -11,7 +11,7 @@ Dataset real: **5.110 filas**, **249 positivos (4,87 %)**, **201 nulos en `bmi`*
 | Test | 1.022 | 50 |
 
 - Partición **estratificada** y reproducible (`random_state=42`).
-- El **test queda reservado** y no se evalúa hasta la entrega final.
+- El baseline se compara en validación. El test se reservó para la [evaluación final](GENERALIZACION.md).
 - El preprocesado se ajusta solo con train; validación y test solo se transforman.
 
 ## Modelos comparados
@@ -36,8 +36,7 @@ Matriz de confusión de ambos modelos: `[[972, 0], [50, 0]]`.
   ictus.
 - La regresión logística **ordena mejor las probabilidades** que el dummy (AUC 0,841
   frente a 0,500), pero el **umbral 0,5** no es adecuado para una clase tan minoritaria.
-- La siguiente tarea (#11) trata el desbalance con `class_weight`, sobremuestreo o un
-  umbral ajustado. El modelo y el umbral se elegirán con validación.
+- En [Desbalance](DESBALANCE.md) comparamos pesos de clase y umbrales en validación.
 
 ## Reproducción
 

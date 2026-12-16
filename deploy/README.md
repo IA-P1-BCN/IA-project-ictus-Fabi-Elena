@@ -8,7 +8,7 @@ antes de consultar test. Los hashes coinciden con `docs/final_evaluation_plan.js
 SHA-256: `b7019bb3ef70768bda842488c73b9e33f29f6061e1d3f1bb644cafe7e7282c73`.
 
 Este pequeño artefacto se versiona expresamente para que Render lo reciba al clonar
-el repositorio privado, sin una credencial adicional para descargar una release.
+el repositorio, sin una credencial adicional para descargar una release.
 También se conserva en la [release model-v0.1.0](https://github.com/IA-P1-BCN/IA-project-ictus-Fabi-Elena/releases/tag/model-v0.1.0).
 El CSV, los demás modelos, MLflow y las predicciones locales siguen ignorados.
 

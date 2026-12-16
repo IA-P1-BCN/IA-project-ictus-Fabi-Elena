@@ -126,7 +126,7 @@ def main(argv=None) -> int:
     print(f"\n  estrategia elegida: class_weight=balanced + umbral {chosen['umbral']:.2f}")
     print(f"  recall: {chosen['recall']:.4f} | precisión: {chosen['precision']:.4f} | F1: {chosen['f1']:.4f}")
     print(f"  guardado en {args.output}")
-    print(f"  test reservado: {len(test_frame)} filas (no evaluado todavía)")
+    print(f"  test reservado: {len(test_frame)} filas (no evaluado por este comando)")
     return 0
 
 
